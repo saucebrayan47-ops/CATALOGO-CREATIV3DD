@@ -1,0 +1,2452 @@
+<!DOCTYPE html>
+<html lang="es" class="dark"><head><script data-bard-client-injected="true">
+  document.addEventListener('input', (event) => {
+    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
+      const clonedDoc = document.cloneNode(true);
+      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
+      injectedScripts.forEach(el => el.remove());
+      window.parent.postMessage({
+        type: 'inlineEdit',
+        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
+      }, '*');
+    }
+  });
+</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
+</script><script data-bard-client-injected="true">(function(){'use strict';var k=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function m(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var q=m(this);
+function r(a,b){if(b)a:{var d=q;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&k(d,a,{configurable:!0,writable:!0,value:b})}}function t(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function u(a){return t(a())}
+r("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});r("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
+
+ MIT License
+
+ Copyright (c) 2017-2023 W.Y.
+
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
+
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
+
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
+
+*/
+function v(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var aa=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let y=null;function z(a={}){return y?y:a.u?y=a.u:y=w(window.getComputedStyle(document.documentElement))}function A(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function B(a,b={}){var d;if(!(d=b.width)){d=A(a,"border-left-width");var c=A(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=A(a,"border-top-width"),c=A(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function C(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function ba(a){return u(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function ca(a,b,d){return u(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return ba(c)})}
+var D=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||D(a,b)};function da(a,b){return z(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function E(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=aa();try{b.className=`${b.className} ${f}`}catch(h){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=da(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function F(a){return a.search(/^(data:)/)!==-1}function G(a,b,d){return u(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var h=new FileReader;h.onerror=g;h.onloadend=()=>{try{f(d({v:c,result:h.result}))}catch(l){g(l)}};h.readAsDataURL(e)})})}const H={};function ea(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function I(a,b,d){return u(function*(){var c=ea(a,b,d.F);if(H[c]!=null)return H[c];d.B&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield G(a,d.l,({v:g,result:h})=>{b||(b=g.headers.get("Content-Type")||"");return h.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.o||""}return H[c]=e})};const J={R:"application/font-woff",S:"application/font-woff",O:"application/font-truetype",C:"application/vnd.ms-fontobject",J:"image/png",H:"image/jpeg",G:"image/jpeg",D:"image/gif",N:"image/tiff",M:"image/svg+xml",P:"image/webp"};function K(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function fa(a){return u(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):C(b)})}function ha(a,b){return u(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return C(d)}d=a.poster;d=yield I(d,J[K(d).toLowerCase()]||"",b);return C(d)})}
+function ia(a,b){return u(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield L(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ja(a,b){return u(function*(){return D(a,HTMLCanvasElement)?fa(a):D(a,HTMLVideoElement)?ha(a,b):D(a,HTMLIFrameElement)?ia(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function ka(a,b,d){return u(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(D(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||D(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>L(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function la(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):z(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);D(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function ma(a,b){D(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function na(a,b){return u(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield L(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function L(a,b,d){return u(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ja(c,b)).then(c=>ka(a,c,b)).then(c=>{D(c,Element)&&(la(a,c,b),E(a,c,":before",b),E(a,c,":after",b),D(a,HTMLTextAreaElement)&&(c.textContent=a.value),D(a,HTMLInputElement)&&c.setAttribute("value",a.value),ma(a,c));return c}).then(c=>na(c,b)):null})};const M=/url\((['"]?)([^'"]+?)\1\)/g,oa=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,pa=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function qa(a){var b=[];a.replace(M,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!F(d))}
+function ra(a,b,d,c){return u(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield I(e,J[K(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function sa(a,{K:b}){return b?a.replace(pa,d=>{for(;;){let [c,,e]=oa.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
+function N(a,b,d){return u(function*(){if(a.search(M)===-1)return a;var c=sa(a,d);return qa(c).reduce((e,f)=>e.then(g=>ra(g,f,b,d)),Promise.resolve(c))})};function O(a,b,d){return u(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield N(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function ta(a,b){return u(function*(){(yield O("background",a,b))||(yield O("background-image",a,b));(yield O("mask",a,b))||(yield O("-webkit-mask",a,b))||(yield O("mask-image",a,b))||(yield O("-webkit-mask-image",a,b))})}
+function ua(a,b){return u(function*(){var d=D(a,HTMLImageElement);if(d&&!F(a.src)||D(a,SVGImageElement)&&!F(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield I(c,J[K(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.h?(...h)=>{try{f(b.h(...h))}catch(l){g(l)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function va(a,b){return u(function*(){var d=w(a.childNodes).map(c=>P(c,b));yield Promise.all(d).then(()=>a)})}function P(a,b){return u(function*(){D(a,Element)&&(yield ta(a,b),yield ua(a,b),yield va(a,b))})};const Q={};function R(a){return u(function*(){var b=Q[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return Q[a]=b})}function S(a,b){return u(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>u(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return G(g,b.l,({result:h})=>{d=d.replace(f,`url(${h})`);return[f,h]})}));return Promise.all(e).then(()=>d)})}
+function T(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function wa(a,b){return u(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let h=g+1;f=R(f.href).then(l=>S(l,b)).then(l=>T(l).forEach(p=>{try{e.insertRule(p,p.startsWith("@import")?h+=1:e.cssRules.length)}catch(x){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(h=>h.href==null)||document.styleSheets[0];e.href!=null&&c.push(R(e.href).then(h=>S(h,b)).then(h=>T(h).forEach(l=>{g.insertRule(l,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function xa(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(M)!==-1)}function ya(a,b){return u(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=yield wa(w(a.ownerDocument.styleSheets),b);return xa(d)})}
+function za(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function Aa(a,b){return u(function*(){var d=yield ya(a,b),c=za(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>N(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function Ba(a,b){return u(function*(){var d=b.m!=null?b.m:b.A?null:yield Aa(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function Ca(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield L(a,b,!0);yield Ba(e,b);yield P(e,b);v(e,b);return yield ca(e,d,c)})}
+function Da(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield Ca(a,b);e=yield C(e);var f=document.createElement("canvas"),g=f.getContext("2d"),h=b.I||window.devicePixelRatio||1,l=b.j||d,p=b.i||c;f.width=l*h;f.height=p*h;!b.L&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
+f.style.width=`${l}`;f.style.height=`${p}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function Ea(a,b={}){return u(function*(){return(yield Da(a,b)).toDataURL()})};const Fa=["gemini.google.com","corp.google.com","proxy.googlers.com"];function V(a){a=Number(a.replace(/px$/,""));return Number.isFinite(a)?a:0}function W(){return document.body.querySelectorAll('[class*="animate"]').length>0}function X(a,b){var d=document.createElement("canvas");d.width=a;d.height=b;return d.toDataURL("image/png")}const Y=X(1,1);
+function Z(a,b){return u(function*(){var d=Math.max(b?b.width:a.offsetWidth,1),c=Math.max(b?b.height:a.offsetHeight,1),e=HTMLCanvasElement.prototype.toDataURL;b&&(HTMLCanvasElement.prototype.toDataURL=function(f,g){var h;if(h=this.isConnected&&a.contains(this)){{let n=this.getBoundingClientRect();if(n.width===0||n.height===0)h=!1;else if(window.getComputedStyle(this).position==="fixed")h=n.bottom>0&&n.top<b.height&&n.right>0&&n.left<b.width;else{h=a.getBoundingClientRect();var l=n.top-h.top,p=n.left-
+h.left,x=n.right-h.left;h=n.bottom-h.top>b.scrollTop&&l<b.scrollTop+b.height&&x>b.scrollLeft&&p<b.scrollLeft+b.width}}h=!h}return h?"data:,":e.call(this,f,g)});try{let f=window.getComputedStyle(a),g=b?`${V(f.marginTop)-b.scrollTop}px`:void 0,h=b?`${V(f.marginLeft)-b.scrollLeft}px`:void 0,l=`${Math.max(a.offsetWidth,d)}px`,p,x=`${Math.max(a.offsetHeight,c+((p=b==null?void 0:b.scrollTop)!=null?p:0))}px`;return yield Ea(a,Object.assign({},{width:d,height:c,j:d,i:c},b?{style:{width:l,height:x,marginTop:g,
+marginLeft:h,marginBlockStart:g,marginInlineStart:h}}:{},{A:!0,filter:n=>{if(n.tagName==="IMG"){let U=n.getAttribute("src");if(!U||U.trim()===""||n.style.display==="none")return!1}return!0},o:Y,h:()=>Y}))}catch(f){return X(d,c)}finally{HTMLCanvasElement.prototype.toDataURL=e}})}
+function Ga(){return u(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ha(a){return u(function*(){var b={width:window.innerWidth||document.documentElement.clientWidth||document.body.offsetWidth,height:window.innerHeight||document.documentElement.clientHeight||document.body.offsetHeight,scrollTop:window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0,scrollLeft:window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft||0},d=document.body;if(W()){let c=yield Ga();d=c;document.body.appendChild(c)}b=yield Z(d,b);W()&&
+document.body.removeChild(d);window.parent.postMessage({type:"SEND_SCREENSHOT",image:b,topOffset:0},a.origin)})}function Ia(a){return u(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}window.addEventListener("message",a=>u(function*(){if(Fa.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ha(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ia(a)))}}));
+})();</script><script data-bard-client-injected="true">
+let realOriginalGetUserMedia = null;
+if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
+}
+
+(function() {
+  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
+    try {
+      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
+        get: function() {
+          return undefined; // Or throw an error
+        },
+        configurable: false
+      });
+    } catch (error) {
+      console.error("Error defining prototype getter:", error);
+    }
+  }
+})();
+
+(function() {
+  const pendingMediaResolvers = {};
+  let nextMediaPromiseId = 0;
+
+  function requestMediaPermissions(constraints) {
+    const mediaPromiseId = nextMediaPromiseId++;
+    const promise = new Promise((resolve, reject) => {
+      pendingMediaResolvers[mediaPromiseId] = (granted) => {
+        delete pendingMediaResolvers[mediaPromiseId];
+        resolve(granted);
+      };
+    });
+
+    window.parent.postMessage({
+      type: 'requestMediaPermission',
+      constraints: constraints,
+      promiseId: mediaPromiseId,
+    }, '*');
+
+    return promise;
+  }
+
+  let originalGetUserMedia = realOriginalGetUserMedia;
+
+  function interceptGetUserMedia() {
+    if (navigator.mediaDevices) {
+      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
+        value: function(constraints) {
+          return requestMediaPermissions(constraints).then((granted) => {
+            if (granted) {
+              if (originalGetUserMedia) {
+                return originalGetUserMedia(constraints);
+              } else {
+                throw new Error("Original getUserMedia not available.");
+              }
+            } else {
+              throw new DOMException('Permission denied', 'NotAllowedError');
+            }
+          });
+        },
+        writable: false,
+        configurable: false
+      });
+    }
+  }
+
+  interceptGetUserMedia();
+
+  const observer = new MutationObserver(function(mutationsList, observer) {
+    for (const mutation of mutationsList) {
+      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
+        interceptGetUserMedia();
+      } else if (mutation.type === 'childList' && mutation.addedNodes) {
+        mutation.addedNodes.forEach(node => {
+          if (node === navigator.mediaDevices) {
+            interceptGetUserMedia();
+          }
+        });
+      }
+    }
+  });
+
+  function interceptSpeechRecognition() {
+    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
+      return;
+    }
+
+    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    const SpeechRecognitionWrapper = function(...args) {
+      const recognizer = new OriginalSpeechRecognition(...args);
+      const originalStart = recognizer.start.bind(recognizer);
+
+      recognizer.start = function() {
+        requestMediaPermissions({ audio: true }).then(granted => {
+          if (granted) {
+            originalStart();
+          } else {
+            const errorEvent = new SpeechRecognitionErrorEvent('error');
+            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
+            recognizer.dispatchEvent(errorEvent);
+          }
+        });
+      };
+
+      return recognizer;
+    };
+
+    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
+    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
+
+    if (window.SpeechRecognition) {
+      window.SpeechRecognition = SpeechRecognitionWrapper;
+    }
+    if (window.webkitSpeechRecognition) {
+      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
+    }
+  }
+
+  interceptSpeechRecognition();
+
+  window.addEventListener('message', function(event) {
+    if (event.data) {
+      if (event.data.type === 'resolveMediaPermission') {
+        const { promiseId, granted } = event.data;
+        if (pendingMediaResolvers[promiseId]) {
+          pendingMediaResolvers[promiseId](granted);
+        }
+      }
+    }
+  });
+
+})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script><script data-bard-client-injected="true">((function(modelInformation) {
+  const originalFetch = window.fetch;
+  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
+  let googleLlmBaseApiUrls = [
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
+    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
+  ];
+  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+    );
+  });
+  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
+    googleLlmBaseApiUrls.push(
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
+      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
+    );
+  });
+
+  const pendingFetchResolvers = {};
+  let nextPromiseId = 0;
+
+  function handleStringInput(input, optionsArgument) {
+    const actualUrl = input;
+    const fetchCallArgs = [actualUrl, optionsArgument];
+    const effectiveOptions = optionsArgument || {};
+    const bodyForApiKeyCheck = effectiveOptions.body;
+    const bodyForPostMessage = effectiveOptions.body;
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  function handleRequestInput(input, optionsArgument) {
+    const actualUrl = input.url;
+    const fetchCallArgs = [input, optionsArgument];
+    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (optionsArgument) {
+      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
+      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
+      if ('body' in optionsArgument) {
+        bodyForApiKeyCheck = optionsArgument.body;
+        bodyForPostMessage = optionsArgument.body;
+      } else {
+        bodyForApiKeyCheck = undefined;
+        bodyForPostMessage = input.body;
+      }
+    } else {
+      bodyForApiKeyCheck = undefined;
+      bodyForPostMessage = input.body;
+    }
+    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
+  }
+
+  window.fetch = function(input, optionsArgument) {
+    let actualUrl;
+    let fetchCallArgs;
+    let effectiveOptions = {};
+    let bodyForApiKeyCheck;
+    let bodyForPostMessage;
+
+    if (typeof input === 'string') {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
+    } else if (input instanceof Request) {
+      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
+    } else {
+      return originalFetch.apply(window, [input, optionsArgument]);
+    }
+
+    effectiveOptions.method = effectiveOptions.method || 'GET';
+    if (!effectiveOptions.headers) {
+      effectiveOptions.headers = new Headers();
+    }
+
+
+    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
+      let apiKeyIsNull = true;
+
+      const regex = new RegExp("models/([^:]+)");
+      const modelNameMatch = actualUrl.match(regex);
+      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
+
+
+      try {
+        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
+        const apiKeyParam = urlObject.searchParams.get('key');
+        if (apiKeyParam) {
+          apiKeyIsNull = false;
+        }
+      } catch (e) {
+        // Continue checks even if URL parsing fails
+      }
+
+      if (apiKeyIsNull && effectiveOptions.headers) {
+        const h = new Headers(effectiveOptions.headers);
+        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
+        if (apiKeyHeaderValue) {
+          apiKeyIsNull = false;
+          return originalFetch.apply(window, fetchCallArgs);
+        }
+      }
+
+      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
+        try {
+          const bodyData = JSON.parse(bodyForApiKeyCheck);
+          if (bodyData && bodyData.apiKey) {
+            apiKeyIsNull = false;
+            return originalFetch.apply(window, fetchCallArgs);
+          }
+        } catch (e) {
+          // Ignore JSON parsing errors
+        }
+      }
+
+      if(apiKeyIsNull) {
+        const promiseId = nextPromiseId++;
+        const promise = new Promise((resolve) => {
+          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
+            delete pendingFetchResolvers[promiseId];
+            resolve(resolvedResponse);
+          };
+        });
+
+        let serializedBodyForPostMessage;
+        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
+            serializedBodyForPostMessage = bodyForPostMessage;
+        } else if (bodyForPostMessage instanceof ReadableStream) {
+            serializedBodyForPostMessage = null;
+        } else {
+            try {
+                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
+            } catch (e) {
+                serializedBodyForPostMessage = null;
+            }
+        }
+
+        const messageOptions = {
+            method: effectiveOptions.method,
+            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
+            body: serializedBodyForPostMessage
+        };
+
+        window.parent.postMessage({
+          type: 'requestFetch',
+          url: actualUrl,
+          modelName: modelName,
+          options: messageOptions,
+          promiseId: promiseId,
+        }, '*');
+
+        return promise;
+      }
+      return originalFetch.apply(window, fetchCallArgs);
+    }
+    return originalFetch.apply(window, fetchCallArgs);
+  };
+
+  window.addEventListener('message', function(event) {
+    if (event.data && event.data.type === 'resolveFetch') {
+      const { promiseId, response } = event.data;
+      if (pendingFetchResolvers[promiseId]) {
+        try {
+          const reconstructedResponse = new Response(response.body, {
+            status: response.status,
+            statusText: response.statusText,
+            headers: new Headers(response.headers),
+          });
+          pendingFetchResolvers[promiseId](reconstructedResponse);
+        } catch (error) {
+          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
+        }
+      }
+    }
+  });
+
+}))({"textModelName":"gemini-3.5-flash-lite","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025","gemini-3-flash-preview","gemini-3.8-flash"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
+  const OVERLAY_SELECTOR =
+    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
+
+  function isVisibleOverlay(element) {
+    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
+      return false;
+    }
+    if (window.getComputedStyle(element).visibility === 'hidden') {
+      return false;
+    }
+    for (let cur = element; cur; cur = cur.parentElement) {
+      if (window.getComputedStyle(cur).display === 'none') {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function hasOpenOverlay() {
+    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
+    for (let i = 0; i < candidates.length; i++) {
+      if (isVisibleOverlay(candidates[i])) {
+        return true;
+      }
+    }
+    try {
+      if (document.querySelector('[popover]:popover-open')) {
+        return true;
+      }
+    } catch (e) {
+      // Ignore engines that do not support :popover-open.
+    }
+    return false;
+  }
+
+  function isNonEmptySearchInput(target) {
+    return (
+      Boolean(target) &&
+      target.tagName === 'INPUT' &&
+      typeof target.type === 'string' &&
+      target.type.toLowerCase() === 'search' &&
+      typeof target.value === 'string' &&
+      target.value.length > 0
+    );
+  }
+
+  function shouldIgnoreEscape(event) {
+    return (
+      event.key !== 'Escape' ||
+      event.altKey ||
+      event.ctrlKey ||
+      event.metaKey ||
+      event.shiftKey ||
+      event.isComposing ||
+      event.repeat ||
+      event.keyCode === 229 ||
+      isNonEmptySearchInput(event.target)
+    );
+  }
+
+  let shouldIgnoreCaptureState = false;
+
+  window.addEventListener(
+    'keydown',
+    function(event) {
+      if (event.key === 'Escape') {
+        shouldIgnoreCaptureState =
+          hasOpenOverlay() || isNonEmptySearchInput(event.target);
+      }
+    },
+    {capture: true},
+  );
+
+  window.addEventListener('keydown', function(event) {
+    if (
+      shouldIgnoreEscape(event) ||
+      event.defaultPrevented ||
+      shouldIgnoreCaptureState
+    ) {
+      return;
+    }
+    const wasBlockedOnCapture = shouldIgnoreCaptureState;
+    queueMicrotask(function() {
+      if (event.defaultPrevented || wasBlockedOnCapture) {
+        return;
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({'type': 'escapeKey'}, '*');
+      }
+    });
+  });
+})();</script><script data-bard-client-injected="true">(function() {
+  function normalizeSlug(str) {
+    try {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^p{L}p{N}s_-]/gu, '')
+        .replace(/s+/g, '-');
+    } catch (e) {
+      return str
+        .trim()
+        .toLowerCase()
+        .replace(/[^a-z0-9s_-]/g, '')
+        .replace(/s+/g, '-');
+    }
+  }
+
+  function findTargetElement(hash) {
+    if (!hash || hash === '#') {
+      return null;
+    }
+    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
+    let decodedId = rawId;
+    try {
+      decodedId = decodeURIComponent(rawId);
+    } catch (e) {
+      // Ignore URI malformed errors.
+    }
+
+    // 1. Direct ID match (raw and decoded).
+    let target = document.getElementById(rawId) || document.getElementById(decodedId);
+    if (target) {
+      return target;
+    }
+
+    // 2. Name attribute match (<a name="...">).
+    try {
+      if (typeof CSS !== 'undefined' && CSS.escape) {
+        target =
+          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
+          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
+      } else {
+        const namedElements = document.getElementsByName(rawId);
+        if (namedElements && namedElements.length > 0) {
+          return namedElements[0];
+        }
+      }
+    } catch (e) {
+      // Ignore querySelector syntax errors.
+    }
+    if (target) {
+      return target;
+    }
+
+    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
+    const targetSlug = normalizeSlug(decodedId);
+    if (targetSlug) {
+      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
+        if (normalizeSlug(heading.textContent || '') === targetSlug) {
+          return heading;
+        }
+      }
+    }
+
+    return null;
+  }
+
+  document.addEventListener('click', function(event) {
+    const target = event.target;
+    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
+    if (!anchor) {
+      return;
+    }
+
+    const href = anchor.getAttribute('href');
+    if (
+      !href ||
+      href.trim().toLowerCase().startsWith('javascript:') ||
+      anchor.hasAttribute('download')
+    ) {
+      return;
+    }
+
+    // Check if the link is an in-page hash / anchor link.
+    if (href.startsWith('#')) {
+      event.preventDefault();
+      const targetElement = findTargetElement(href);
+      if (targetElement) {
+        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+      }
+      return;
+    }
+
+    // Check if the URL has the same origin/pathname but with a hash.
+    try {
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.hash &&
+        url.origin === window.location.origin &&
+        url.pathname === window.location.pathname
+      ) {
+        event.preventDefault();
+        const targetElement = findTargetElement(url.hash);
+        if (targetElement) {
+          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
+        }
+        return;
+      }
+    } catch (e) {
+      // Fall through if URL parsing fails.
+    }
+
+    // For all external or full navigation links, prevent iframe-level navigation
+    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
+    // safely in a new tab/window.
+    if (anchor.target !== '_blank') {
+      event.preventDefault();
+      window.open(anchor.href, '_blank', 'noopener,noreferrer');
+    }
+  }, {capture: true});
+})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
+</script><script data-bard-client-injected="true">(function() {
+  const originalConsoleLog = console.log;
+  const originalConsoleError = console.error;
+
+    /**
+   * Normalizes an error event or a promise rejection reason into a structured error object.
+   * @param {*} errorEventOrReason The error object or reason.
+   * @return {object} Structured error data { message, name, stack }.
+   */
+  function getErrorObject(errorEventOrReason) {
+    if (errorEventOrReason instanceof Error) {
+      return {
+        message: errorEventOrReason.message,
+        name: errorEventOrReason.name,
+        stack: errorEventOrReason.stack,
+      };
+    }
+    // Fallback for non-Error objects.
+    try {
+      return {
+        message: JSON.stringify(errorEventOrReason),
+        name: 'UnknownErrorType',
+        stack: null,
+      };
+    } catch (e) {
+      return {
+        message: String(errorEventOrReason),
+        name: 'UnknownErrorTypeNonStringifiable',
+        stack: null,
+      };
+    }
+  }
+
+  /**
+   * Converts an array of arguments (from log/error) into a single string.
+   * Handles Error objects specially to include their message and stack.
+   * @param {Array<*>} args - Arguments passed to console methods.
+   * @return {string} A string representation of the arguments.
+   */
+  function stringifyArgs(args) {
+    return args
+      .map((arg) => {
+        if (arg instanceof Error) {
+          const {message, stack} = arg;
+          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
+        }
+        if (typeof arg === 'object' && arg !== null) {
+          try {
+            return JSON.stringify(arg);
+          } catch (error) {
+            return '[Circular Object]';
+          }
+        } else {
+          return String(arg);
+        }
+      })
+      .join(' ');
+  }
+
+  console.log = function(...args) {
+    const logString = stringifyArgs(args);
+    window.parent.postMessage({ type: 'log', message: logString }, '*');
+    originalConsoleLog.apply(console, args);
+  };
+
+  console.error = function(...args) {
+    let errorData;
+    if (args.length > 0 && args[0] instanceof Error) {
+      const err = args[0];
+      // If the first arg is an Error, capture its details.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        ...getErrorObject(err),
+        rawArgsString: stringifyArgs(args.slice(1)),
+        timestamp: new Date().toISOString(),
+      };
+    } else {
+      // If not an Error object, treat all args as a general error message.
+      errorData = {
+        type: 'error',
+        source: 'CONSOLE_ERROR',
+        message: stringifyArgs(args),
+        name: 'ConsoleLoggedError',
+        stack: null,
+        timestamp: new Date().toISOString(),
+      };
+    }
+    window.parent.postMessage(errorData, '*');
+    originalConsoleError.apply(console, args);
+  };
+
+  // Listen for global unhandled synchronous errors.
+  window.addEventListener('error', function(event) {
+    const errorDetails = event.error ? getErrorObject(event.error) : {
+      message: event.message,
+      name: 'GlobalError',
+      stack: null,
+      filename: event.filename,
+      lineno: event.lineno,
+      colno: event.colno,
+    };
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'global',
+      ...errorDetails,
+      message: errorDetails.message || event.message,
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+  // Listen for unhandled promise rejections (asynchronous errors).
+  window.addEventListener('unhandledrejection', function(event) {
+    const errorDetails = getErrorObject(event.reason);
+
+    window.parent.postMessage({
+      type: 'error',
+      source: 'unhandledrejection',
+      ...errorDetails,
+      message: errorDetails.message || 'Unhandled Promise Rejection',
+      timestamp: new Date().toISOString(),
+    }, '*');
+  });
+
+})();</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>creativ3D | Catálogo Interactivo de Impresión 3D</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Rajdhani -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Rajdhani:wght@600;700&amp;display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        navyDeep: '#020812',
+                        navyPanel: '#040d1a',
+                        navyCard: '#061428',
+                        navyBorder: '#081b33',
+                        navyHover: '#0d2547',
+                        limeAccent: '#C1FF00',
+                        limeHover: '#b0eb00',
+                    },
+                    boxShadow: {
+                        'dark-sm': '0 4px 12px rgba(0, 0, 0, 0.45)',
+                        'dark-md': '0 10px 28px rgba(0, 0, 0, 0.55)',
+                        'dark-lg': '0 20px 50px rgba(0, 0, 0, 0.70)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #020812;
+            color: #f1f5f9;
+            min-height: 100vh;
+        }
+        .surface-card {
+            background-color: #061428;
+            border: 1px solid #081b33;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+        }
+        .surface-card:hover {
+            border-color: #163761;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65);
+        }
+        /* Scrollbar oscura neutra */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #020812; }
+        ::-webkit-scrollbar-thumb { background: #0d2547; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #1a3f73; }
+        /* Dropzone activo */
+        .dropzone-active {
+            border-color: #C1FF00 !important;
+            background-color: #081b33 !important;
+        }
+        /* Ocultar herramientas de editor en Vista Cliente */
+        body:not(.editor-active) .editor-only {
+            display: none !important;
+        }
+        /* Mostrar botón discreto para volver a editar solo en Vista Cliente */
+        body.editor-active .client-only {
+            display: none !important;
+        }
+        /* Zoom en imagen del modal */
+        #modalMainImg.zoomed {
+            transform: scale(1.9);
+            cursor: zoom-out;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.-right-2{right:-0.5rem}.-top-2{top:-0.5rem}.bottom-3{bottom:0.75rem}.bottom-6{bottom:1.5rem}.left-1\/2{left:50%}.left-2\.5{left:0.625rem}.left-3{left:0.75rem}.left-3\.5{left:0.875rem}.right-2\.5{right:0.625rem}.right-3{right:0.75rem}.right-4{right:1rem}.top-0{top:0px}.top-1\/2{top:50%}.top-3{top:0.75rem}.top-4{top:1rem}.z-10{z-index:10}.z-30{z-index:30}.z-50{z-index:50}.z-\[60\]{z-index:60}.z-\[70\]{z-index:70}.mx-auto{margin-left:auto;margin-right:auto}.mb-0\.5{margin-bottom:0.125rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-2\.5{margin-bottom:0.625rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mr-1{margin-right:0.25rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-12{margin-top:3rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.line-clamp-2{overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-square{aspect-ratio:1 / 1}.h-10{height:2.5rem}.h-12{height:3rem}.h-20{height:5rem}.h-5{height:1.25rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-\[92vh\]{max-height:92vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-12{width:3rem}.w-9{width:2.25rem}.w-full{width:100%}.min-w-0{min-width:0px}.min-w-\[20px\]{min-width:20px}.min-w-\[96px\]{min-width:96px}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.cursor-zoom-in{cursor:zoom-in}.resize-none{resize:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-1{gap:0.25rem}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.whitespace-pre-line{white-space:pre-line}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-limeAccent\/40{border-color:rgb(193 255 0 / 0.4)}.border-limeAccent\/50{border-color:rgb(193 255 0 / 0.5)}.border-navyBorder{--tw-border-opacity:1;border-color:rgb(8 27 51 / var(--tw-border-opacity, 1))}.border-red-500\/40{border-color:rgb(239 68 68 / 0.4)}.border-amber-500\/40{border-color:rgb(245 158 11 / 0.4)}.border-limeAccent{--tw-border-opacity:1;border-color:rgb(193 255 0 / var(--tw-border-opacity, 1))}.bg-black\/75{background-color:rgb(0 0 0 / 0.75)}.bg-black\/80{background-color:rgb(0 0 0 / 0.8)}.bg-limeAccent{--tw-bg-opacity:1;background-color:rgb(193 255 0 / var(--tw-bg-opacity, 1))}.bg-navyCard{--tw-bg-opacity:1;background-color:rgb(6 20 40 / var(--tw-bg-opacity, 1))}.bg-navyDeep{--tw-bg-opacity:1;background-color:rgb(2 8 18 / var(--tw-bg-opacity, 1))}.bg-navyDeep\/85{background-color:rgb(2 8 18 / 0.85)}.bg-navyDeep\/90{background-color:rgb(2 8 18 / 0.9)}.bg-navyPanel{--tw-bg-opacity:1;background-color:rgb(4 13 26 / var(--tw-bg-opacity, 1))}.bg-navyPanel\/95{background-color:rgb(4 13 26 / 0.95)}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-red-950\/70{background-color:rgb(69 10 10 / 0.7)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-amber-950\/60{background-color:rgb(69 26 3 / 0.6)}.object-contain{object-fit:contain}.object-cover{object-fit:cover}.p-0\.5{padding:0.125rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-16{padding-top:4rem;padding-bottom:4rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-8{padding-top:2rem;padding-bottom:2rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.py-12{padding-top:3rem;padding-bottom:3rem}.pb-1{padding-bottom:0.25rem}.pl-10{padding-left:2.5rem}.pr-4{padding-right:1rem}.pt-3{padding-top:0.75rem}.pt-4{padding-top:1rem}.pt-1{padding-top:0.25rem}.text-center{text-align:center}.font-display{font-family:Rajdhani, sans-serif}.font-sans{font-family:Inter, sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-\[8px\]{font-size:8px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-wide{letter-spacing:0.025em}.text-limeAccent{--tw-text-opacity:1;color:rgb(193 255 0 / var(--tw-text-opacity, 1))}.text-navyDeep{--tw-text-opacity:1;color:rgb(2 8 18 / var(--tw-text-opacity, 1))}.text-red-300{--tw-text-opacity:1;color:rgb(252 165 165 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.underline{-webkit-text-decoration-line:underline;text-decoration-line:underline}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.shadow-dark-lg{--tw-shadow:0 20px 50px rgba(0, 0, 0, 0.70);--tw-shadow-colored:0 20px 50px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-dark-md{--tw-shadow:0 10px 28px rgba(0, 0, 0, 0.55);--tw-shadow-colored:0 10px 28px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-dark-sm{--tw-shadow:0 4px 12px rgba(0, 0, 0, 0.45);--tw-shadow-colored:0 4px 12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.duration-500{transition-duration:500ms}.selection\:bg-limeAccent *::selection{--tw-bg-opacity:1;background-color:rgb(193 255 0 / var(--tw-bg-opacity, 1))}.selection\:text-navyDeep *::selection{--tw-text-opacity:1;color:rgb(2 8 18 / var(--tw-text-opacity, 1))}.selection\:bg-limeAccent::selection{--tw-bg-opacity:1;background-color:rgb(193 255 0 / var(--tw-bg-opacity, 1))}.selection\:text-navyDeep::selection{--tw-text-opacity:1;color:rgb(2 8 18 / var(--tw-text-opacity, 1))}.placeholder\:text-slate-400::placeholder{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.placeholder\:text-slate-500::placeholder{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.hover\:border-limeAccent:hover{--tw-border-opacity:1;border-color:rgb(193 255 0 / var(--tw-border-opacity, 1))}.hover\:border-limeAccent\/60:hover{border-color:rgb(193 255 0 / 0.6)}.hover\:border-red-500\/40:hover{border-color:rgb(239 68 68 / 0.4)}.hover\:bg-limeAccent:hover{--tw-bg-opacity:1;background-color:rgb(193 255 0 / var(--tw-bg-opacity, 1))}.hover\:bg-limeHover:hover{--tw-bg-opacity:1;background-color:rgb(176 235 0 / var(--tw-bg-opacity, 1))}.hover\:bg-navyHover:hover{--tw-bg-opacity:1;background-color:rgb(13 37 71 / var(--tw-bg-opacity, 1))}.hover\:bg-red-500:hover{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.hover\:bg-red-600:hover{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.hover\:bg-red-950\/60:hover{background-color:rgb(69 10 10 / 0.6)}.hover\:text-navyDeep:hover{--tw-text-opacity:1;color:rgb(2 8 18 / var(--tw-text-opacity, 1))}.hover\:text-red-300:hover{--tw-text-opacity:1;color:rgb(252 165 165 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:opacity-100:hover{opacity:1}.focus\:border-limeAccent:focus{--tw-border-opacity:1;border-color:rgb(193 255 0 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-limeAccent{--tw-text-opacity:1;color:rgb(193 255 0 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:w-72{width:18rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:gap-2\.5{gap:0.625rem}.sm\:p-7{padding:1.75rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:pb-0{padding-bottom:0px}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:inline{display:inline}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-center{align-items:center}}@media (min-width: 1024px){.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style></head>
+<body class="editor-active font-sans antialiased selection:bg-limeAccent selection:text-navyDeep flex flex-col min-h-screen">
+
+    <!-- ENCABEZADO -->
+    <header class="sticky top-0 z-30 bg-navyPanel/95 backdrop-blur-md border-b border-navyBorder shadow-dark-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+            <!-- Logo y Marca -->
+            <div class="flex items-center gap-3 min-w-0">
+                <div id="brandLogoContainer" class="relative w-12 h-12 rounded-xl bg-navyCard border border-navyBorder flex items-center justify-center overflow-hidden shrink-0 transition">
+                    <img id="brandLogoImg" src="" alt="Logo creativ3D" class="hidden w-full h-full object-contain bg-white p-0.5">
+                    <div id="brandLogoPlaceholder" class="flex flex-col items-center justify-center text-limeAccent">
+                        <i class="fa-solid fa-cube text-lg"></i>
+                        <span class="text-[8px] font-bold leading-none mt-0.5 text-slate-300">LOGO</span>
+                    </div>
+                    <!-- Overlay para cambiar logo en modo editor -->
+                    <label for="logoUploadInput" title="Subir o cambiar logo de creativ3D" class="editor-only absolute inset-0 bg-navyDeep/85 opacity-0 hover:opacity-100 flex items-center justify-center cursor-pointer transition">
+                        <i class="fa-solid fa-camera text-limeAccent text-xs"></i>
+                    </label>
+                </div>
+                <input type="file" id="logoUploadInput" accept="image/*" class="hidden">
+
+                <div class="truncate">
+                    <h1 class="font-display text-2xl sm:text-3xl font-bold tracking-wide leading-none">
+                        <span class="text-white">creativ</span><span class="text-limeAccent">3D</span>
+                    </h1>
+                    <p class="text-[11px] text-slate-400 leading-tight mt-0.5">Catálogo de Impresión 3D</p>
+                </div>
+            </div>
+
+            <!-- Acciones derechas -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <!-- Botón discreto en Vista Cliente para volver a editar -->
+                <button id="returnToEditorBtn" class="client-only px-3 py-2 rounded-xl text-xs font-semibold bg-navyCard border border-navyBorder hover:border-limeAccent/60 text-slate-300 hover:text-white transition flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-pen text-limeAccent"></i>
+                    <span class="hidden sm:inline">Modo Editor</span>
+                </button>
+
+                <!-- Carrito / Lista de Consultas -->
+                <button id="openCartBtn" class="relative px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-navyCard border border-navyBorder hover:border-limeAccent text-white shadow-dark-sm transition flex items-center gap-2 shrink-0">
+                    <i class="fa-solid fa-bag-shopping text-limeAccent"></i>
+                    <span class="hidden sm:inline">Consultas</span>
+                    <span id="cartCountBadge" class="absolute -top-2 -right-2 min-w-[20px] h-5 px-1 rounded-full bg-limeAccent text-navyDeep text-[11px] font-extrabold flex items-center justify-center shadow-dark-sm">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- BARRA DE HERRAMIENTAS DEL EDITOR (Visible por defecto) -->
+        <div class="editor-only bg-navyDeep border-t border-navyBorder">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2 text-xs text-slate-300">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-navyCard border border-limeAccent/40 text-limeAccent font-semibold">
+                        <i class="fa-solid fa-pen-to-square"></i> Modo Editor Activo
+                    </span>
+                    <span class="hidden md:inline text-slate-400">Todos los cambios se guardan automáticamente en tu navegador.</span>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button id="openAddModalBtn" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-limeAccent hover:bg-limeHover text-navyDeep transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-plus"></i> Agregar Producto
+                    </button>
+                    <button id="switchToClientBtn" class="px-3 py-2 rounded-xl text-xs font-semibold bg-navyCard hover:bg-navyHover border border-navyBorder text-slate-200 transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-eye text-limeAccent"></i> Vista Cliente
+                    </button>
+                    <button id="exportHtmlBtn" class="px-3 py-2 rounded-xl text-xs font-semibold bg-navyCard hover:bg-navyHover border border-navyBorder text-slate-200 transition flex items-center gap-1.5" title="Descargar HTML actualizado con tus productos y fotos">
+                        <i class="fa-solid fa-download text-limeAccent"></i> Exportar HTML
+                    </button>
+                    <button id="restoreDefaultBtn" class="px-3 py-2 rounded-xl text-xs font-semibold bg-navyCard hover:bg-red-950/60 border border-navyBorder hover:border-red-500/40 text-slate-300 hover:text-red-300 transition flex items-center gap-1.5" title="Restaurar los 5 productos base">
+                        <i class="fa-solid fa-rotate-left"></i> <span class="hidden sm:inline">Restaurar inicial</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Resumen / Estadísticas -->
+        <section class="surface-card rounded-3xl p-6 sm:p-7 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="max-w-2xl">
+                <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
+                    Colección <span class="text-limeAccent">creativ3D</span>
+                </h2>
+                <p class="text-slate-300 text-sm leading-relaxed">
+                    Figuras coleccionables y llaveros impresos en 3D multicolor. Haz clic en cualquier producto para ver su galería en detalle, hacer zoom y armar tu lista de consultas para enviar por WhatsApp.
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-3 text-xs shrink-0">
+                <div class="px-5 py-3.5 rounded-2xl bg-navyDeep border border-navyBorder text-center min-w-[96px]">
+                    <div class="text-slate-400 mb-0.5">Productos</div>
+                    <div id="statTotalProducts" class="font-display text-2xl font-bold text-limeAccent">5</div>
+                </div>
+                <div class="px-5 py-3.5 rounded-2xl bg-navyDeep border border-navyBorder text-center min-w-[96px]">
+                    <div class="text-slate-400 mb-0.5">Categorías</div>
+                    <div id="statTotalCategories" class="font-display text-2xl font-bold text-white">2</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filtros y Buscador -->
+        <section class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 mb-8">
+            <div class="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0" id="categoryFilters">
+                    <button onclick="selectCategory('Todos')" class="px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition border border-limeAccent bg-limeAccent text-navyDeep">
+                        Todos
+                    </button>
+                
+                    <button onclick="selectCategory('Figuras')" class="px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition border border-navyBorder bg-navyCard text-slate-200 hover:border-limeAccent/60">
+                        Figuras
+                    </button>
+                
+                    <button onclick="selectCategory('Llaveros')" class="px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition border border-navyBorder bg-navyCard text-slate-200 hover:border-limeAccent/60">
+                        Llaveros
+                    </button>
+                </div>
+
+            <div class="relative w-full sm:w-72 shrink-0">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                <input type="text" id="searchInput" placeholder="Buscar figura, llavero, material..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-navyCard border border-navyBorder text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-limeAccent transition">
+            </div>
+        </section>
+
+        <!-- Grid de Productos -->
+        <section id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <article class="group surface-card rounded-3xl overflow-hidden flex flex-col transition-all duration-300">
+                    <!-- Imagen -->
+                    <div class="relative aspect-square bg-navyDeep overflow-hidden cursor-pointer" onclick="openModal('goku-ssj', false)">
+                        <img src="https://placehold.co/600x600/061428/C1FF00?text=Goku+SSJ%0AVista+Frontal" alt="Goku Super Saiyajin" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-navyDeep/90 text-limeAccent border border-navyBorder">
+                                Figuras
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border bg-navyDeep text-limeAccent border-limeAccent/40">
+                                Disponible
+                            </span>
+                        </div>
+                        
+                            <span class="absolute top-3 right-3 px-2 py-1 rounded-lg text-[11px] font-medium bg-navyDeep/90 text-white border border-navyBorder">
+                                <i class="fa-regular fa-images mr-1 text-limeAccent"></i>3
+                            </span>
+                        
+                        
+                            <button type="button" onclick="event.stopPropagation(); openModal('goku-ssj', true)" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-limeAccent hover:bg-limeHover text-navyDeep text-[11px] font-extrabold shadow-dark-sm transition">
+                                <i class="fa-solid fa-pen mr-1"></i>Editar
+                            </button>
+                        
+                    </div>
+
+                    <!-- Info -->
+                    <div class="p-5 flex flex-col flex-1 justify-between gap-4">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-1.5">
+                                <h3 class="font-display font-bold text-xl text-white group-hover:text-limeAccent transition cursor-pointer leading-tight" onclick="openModal('goku-ssj', false)">
+                                    Goku Super Saiyajin
+                                </h3>
+                                <span class="font-display text-2xl font-bold text-limeAccent shrink-0 leading-none">
+                                    $25.00
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-300 line-clamp-2 mb-3">
+                                Figura coleccionable estilo chibi de Goku Super Saiyajin. Incluye 3 espacios para vistas: frontal, ángulo y trasera.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 text-[11px] text-slate-300">
+                                <span class="inline-flex items-center gap-1 bg-navyDeep px-2.5 py-1 rounded-lg border border-navyBorder">
+                                    <i class="fa-solid fa-layer-group text-limeAccent"></i> PLA multicolor
+                                </span>
+                                
+                                    <span class="inline-flex items-center gap-1 bg-navyDeep px-2.5 py-1 rounded-lg border border-navyBorder">
+                                        <i class="fa-solid fa-ruler-vertical text-limeAccent"></i> 18 cm
+                                    </span>
+                                
+                            </div>
+                        </div>
+
+                        <!-- Acciones -->
+                        <div class="flex gap-2 pt-1">
+                            <button onclick="openModal('goku-ssj', false)" class="flex-1 py-2.5 rounded-xl bg-navyDeep hover:bg-navyHover border border-navyBorder text-xs font-semibold text-white transition">
+                                Ver detalle
+                            </button>
+                            <button onclick="addToCart('goku-ssj')" class="px-4 py-2.5 rounded-xl bg-limeAccent hover:bg-limeHover text-navyDeep text-xs font-extrabold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i> Consultar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                <article class="group surface-card rounded-3xl overflow-hidden flex flex-col transition-all duration-300">
+                    <!-- Imagen -->
+                    <div class="relative aspect-square bg-navyDeep overflow-hidden cursor-pointer" onclick="openModal('llavero-magneto', false)">
+                        <img src="https://placehold.co/600x600/061428/C1FF00?text=Llavero%0AMagneto" alt="Magneto" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-navyDeep/90 text-limeAccent border border-navyBorder">
+                                Llaveros
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border bg-navyDeep text-limeAccent border-limeAccent/40">
+                                Disponible
+                            </span>
+                        </div>
+                        
+                        
+                            <button type="button" onclick="event.stopPropagation(); openModal('llavero-magneto', true)" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-limeAccent hover:bg-limeHover text-navyDeep text-[11px] font-extrabold shadow-dark-sm transition">
+                                <i class="fa-solid fa-pen mr-1"></i>Editar
+                            </button>
+                        
+                    </div>
+
+                    <!-- Info -->
+                    <div class="p-5 flex flex-col flex-1 justify-between gap-4">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-1.5">
+                                <h3 class="font-display font-bold text-xl text-white group-hover:text-limeAccent transition cursor-pointer leading-tight" onclick="openModal('llavero-magneto', false)">
+                                    Magneto
+                                </h3>
+                                <span class="font-display text-2xl font-bold text-limeAccent shrink-0 leading-none">
+                                    $8.00
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-300 line-clamp-2 mb-3">
+                                Llavero impreso en 3D de Magneto estilo chibi con casco rojo y capa morada, ideal para llaves o mochilas.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 text-[11px] text-slate-300">
+                                <span class="inline-flex items-center gap-1 bg-navyDeep px-2.5 py-1 rounded-lg border border-navyBorder">
+                                    <i class="fa-solid fa-layer-group text-limeAccent"></i> PLA multicolor
+                                </span>
+                                
+                                    <span class="inline-flex items-center gap-1 bg-navyDeep px-2.5 py-1 rounded-lg border border-navyBorder">
+                                        <i class="fa-solid fa-ruler-vertical text-limeAccent"></i> 7 cm
+                                    </span>
+                                
+                            </div>
+                        </div>
+
+                        <!-- Acciones -->
+                        <div class="flex gap-2 pt-1">
+                            <button onclick="openModal('llavero-magneto', false)" class="flex-1 py-2.5 rounded-xl bg-navyDeep hover:bg-navyHover border border-navyBorder text-xs font-semibold text-white transition">
+                                Ver detalle
+                            </button>
+                            <button onclick="addToCart('llavero-magneto')" class="px-4 py-2.5 rounded-xl bg-limeAccent hover:bg-limeHover text-navyDeep text-xs font-extrabold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i> Consultar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                <article class="group surface-card rounded-3xl overflow-hidden flex flex-col transition-all duration-300">
+                    <!-- Imagen -->
+                    <div class="relative aspect-square bg-navyDeep overflow-hidden cursor-pointer" onclick="openModal('llavero-wolverine', false)">
+                        <img src="https://placehold.co/600x600/061428/C1FF00?text=Llavero%0AWolverine" alt="Wolverine" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-navyDeep/90 text-limeAccent border border-navyBorder">
+                                Llaveros
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border bg-navyDeep text-limeAccent border-limeAccent/40">
+                                Disponible
+                            </span>
+                        </div>
+                        
+                        
+                            <button type="button" onclick="event.stopPropagation(); openModal('llavero-wolverine', true)" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-limeAccent hover:bg-limeHover text-navyDeep text-[11px] font-extrabold shadow-dark-sm transition">
+                                <i class="fa-solid fa-pen mr-1"></i>Editar
+                            </button>
+                        
+                    </div>
+
+                    <!-- Info -->
+                    <div class="p-5 flex flex-col flex-1 justify-between gap-4">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-1.5">
+                                <h3 class="font-display font-bold text-xl text-white group-hover:text-limeAccent transition cursor-pointer leading-tight" onclick="openModal('llavero-wolverine', false)">
+                                    Wolverine
+                                </h3>
+                                <span class="font-display text-2xl font-bold text-limeAccent shrink-0 leading-none">
+                                    $8.00
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-300 line-clamp-2 mb-3">
+                                Llavero impreso en 3D de Wolverine con traje clásico amarillo y azul.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 text-[11px] text-slate-300">
+                                <span class="inline-flex items-center gap-1 bg-navyDeep px-2.5 py-1 rounded-lg border border-navyBorder">
+                                    <i class="fa-solid fa-layer-group text-limeAccent"></i> PLA multicolor
+                                </span>
+                                
+                                    <span class="inline-flex items-center gap-1 bg-navyDeep px-2.5 py-1 rounded-lg border border-navyBorder">
+                                        <i class="fa-solid fa-ruler-vertical text-limeAccent"></i> 7 cm
+                                    </span>
+                                
+                            </div>
+                        </div>
+
+                        <!-- Acciones -->
+                        <div class="flex gap-2 pt-1">
+                            <button onclick="openModal('llavero-wolverine', false)" class="flex-1 py-2.5 rounded-xl bg-navyDeep hover:bg-navyHover border border-navyBorder text-xs font-semibold text-white transition">
+                                Ver detalle
+                            </button>
+                            <button onclick="addToCart('llavero-wolverine')" class="px-4 py-2.5 rounded-xl bg-limeAccent hover:bg-limeHover text-navyDeep text-xs font-extrabold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i> Consultar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                <article class="group surface-card rounded-3xl overflow-hidden flex flex-col transition-all duration-300">
+                    <!-- Imagen -->
+                    <div class="relative aspect-square bg-navyDeep overflow-hidden cursor-pointer" onclick="openModal('llavero-spiderman', false)">
+                        <img src="https://placehold.co/600x600/061428/C1FF00?text=Llavero%0ASpider-Man" alt="Spider-Man" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-navyDeep/90 text-limeAccent border border-navyBorder">
+                                Llaveros
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border bg-amber-950/60 text-amber-300 border-amber-500/40">
+                                Bajo pedido
+                            </span>
+                        </div>
+                        
+                        
+                            <button type="button" onclick="event.stopPropagation(); openModal('llavero-spiderman', true)" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-limeAccent hover:bg-limeHover text-navyDeep text-[11px] font-extrabold shadow-dark-sm transition">
+                                <i class="fa-solid fa-pen mr-1"></i>Editar
+                            </button>
+                        
+                    </div>
+
+                    <!-- Info -->
+                    <div class="p-5 flex flex-col flex-1 justify-between gap-4">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-1.5">
+                                <h3 class="font-display font-bold text-xl text-white group-hover:text-limeAccent transition cursor-pointer leading-tight" onclick="openModal('llavero-spiderman', false)">
+                                    Spider-Man
+                                </h3>
+                                <span class="font-display text-2xl font-bold text-limeAccent shrink-0 leading-none">
+                                    $8.00
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-300 line-clamp-2 mb-3">
+                                Llavero impreso en 3D de Spider-Man agachado sobre base gris.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 text-[11px] text-slate-300">
+                                <span class="inline-flex items-center gap-1 bg-navyDeep px-2.5 py-1 rounded-lg border border-navyBorder">
+                                    <i class="fa-solid fa-layer-group text-limeAccent"></i> PLA multicolor
+                                </span>
+                                
+                                    <span class="inline-flex items-center gap-1 bg-navyDeep px-2.5 py-1 rounded-lg border border-navyBorder">
+                                        <i class="fa-solid fa-ruler-vertical text-limeAccent"></i> 7 cm
+                                    </span>
+                                
+                            </div>
+                        </div>
+
+                        <!-- Acciones -->
+                        <div class="flex gap-2 pt-1">
+                            <button onclick="openModal('llavero-spiderman', false)" class="flex-1 py-2.5 rounded-xl bg-navyDeep hover:bg-navyHover border border-navyBorder text-xs font-semibold text-white transition">
+                                Ver detalle
+                            </button>
+                            <button onclick="addToCart('llavero-spiderman')" class="px-4 py-2.5 rounded-xl bg-limeAccent hover:bg-limeHover text-navyDeep text-xs font-extrabold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i> Consultar
+                            </button>
+                        </div>
+                    </div>
+                </article>
+                <article class="group surface-card rounded-3xl overflow-hidden flex flex-col transition-all duration-300">
+                    <!-- Imagen -->
+                    <div class="relative aspect-square bg-navyDeep overflow-hidden cursor-pointer" onclick="openModal('llavero-gambit', false)">
+                        <img src="https://placehold.co/600x600/061428/C1FF00?text=Llavero%0AGambit" alt="Gambit" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-navyDeep/90 text-limeAccent border border-navyBorder">
+                                Llaveros
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border bg-navyDeep text-limeAccent border-limeAccent/40">
+                                Disponible
+                            </span>
+                        </div>
+                        
+                        
+                            <button type="button" onclick="event.stopPropagation(); openModal('llavero-gambit', true)" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-limeAccent hover:bg-limeHover text-navyDeep text-[11px] font-extrabold shadow-dark-sm transition">
+                                <i class="fa-solid fa-pen mr-1"></i>Editar
+                            </button>
+                        
+                    </div>
+
+                    <!-- Info -->
+                    <div class="p-5 flex flex-col flex-1 justify-between gap-4">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-1.5">
+                                <h3 class="font-display font-bold text-xl text-white group-hover:text-limeAccent transition cursor-pointer leading-tight" onclick="openModal('llavero-gambit', false)">
+                                    Gambit
+                                </h3>
+                                <span class="font-display text-2xl font-bold text-limeAccent shrink-0 leading-none">
+                                    $8.00
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-300 line-clamp-2 mb-3">
+                                Llavero impreso en 3D de Gambit con gabardina marrón y traje característico.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 text-[11px] text-slate-300">
+                                <span class="inline-flex items-center gap-1 bg-navyDeep px-2.5 py-1 rounded-lg border border-navyBorder">
+                                    <i class="fa-solid fa-layer-group text-limeAccent"></i> PLA multicolor
+                                </span>
+                                
+                                    <span class="inline-flex items-center gap-1 bg-navyDeep px-2.5 py-1 rounded-lg border border-navyBorder">
+                                        <i class="fa-solid fa-ruler-vertical text-limeAccent"></i> 7 cm
+                                    </span>
+                                
+                            </div>
+                        </div>
+
+                        <!-- Acciones -->
+                        <div class="flex gap-2 pt-1">
+                            <button onclick="openModal('llavero-gambit', false)" class="flex-1 py-2.5 rounded-xl bg-navyDeep hover:bg-navyHover border border-navyBorder text-xs font-semibold text-white transition">
+                                Ver detalle
+                            </button>
+                            <button onclick="addToCart('llavero-gambit')" class="px-4 py-2.5 rounded-xl bg-limeAccent hover:bg-limeHover text-navyDeep text-xs font-extrabold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i> Consultar
+                            </button>
+                        </div>
+                    </div>
+                </article></section>
+
+        <!-- Estado vacío -->
+        <div id="emptyState" class="hidden text-center py-16">
+            <i class="fa-solid fa-box-open text-4xl text-slate-500 mb-3"></i>
+            <p class="text-slate-300">No se encontraron productos con ese filtro o búsqueda.</p>
+        </div>
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="mt-12 border-t border-navyBorder bg-navyPanel">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+            <div>
+                © 2026 <span class="text-white font-semibold">creativ</span><span class="text-limeAccent font-semibold">3D</span> — Catálogo de Impresión 3D.
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="client-only text-slate-400">Vista de solo lectura</span>
+                <button id="footerToggleEditorBtn" class="px-3 py-1.5 rounded-lg bg-navyCard border border-navyBorder hover:border-limeAccent/60 text-slate-300 hover:text-white transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-sliders text-limeAccent"></i>
+                    <span id="footerToggleLabel">Cambiar a Vista Cliente</span>
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL: AGREGAR NUEVO PRODUCTO -->
+    <div id="addProductModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-navyPanel border border-navyBorder rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-dark-lg relative p-6 sm:p-8">
+            <button id="closeAddModalBtn" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-navyCard hover:bg-limeAccent hover:text-navyDeep border border-navyBorder flex items-center justify-center text-white transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="mb-6">
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white flex items-center gap-2">
+                    <i class="fa-solid fa-circle-plus text-limeAccent"></i> Agregar Nuevo Producto
+                </h3>
+                <p class="text-xs text-slate-400 mt-1">Completa los datos y sube una o varias fotos desde tu dispositivo.</p>
+            </div>
+
+            <form id="addProductForm" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-limeAccent mb-1">Nombre del producto *</label>
+                        <input type="text" id="newName" required="" placeholder="Ej. Llavero Deadpool" class="w-full px-3.5 py-2.5 rounded-xl bg-navyDeep border border-navyBorder text-sm text-white placeholder:text-slate-500 focus:border-limeAccent focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-limeAccent mb-1">Precio ($ USD) *</label>
+                        <input type="number" id="newPrice" step="0.50" min="0" required="" placeholder="10.00" class="w-full px-3.5 py-2.5 rounded-xl bg-navyDeep border border-navyBorder text-sm text-white placeholder:text-slate-500 focus:border-limeAccent focus:outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-limeAccent mb-1">Categoría *</label>
+                        <select id="newCategorySelect" class="w-full px-3.5 py-2.5 rounded-xl bg-navyDeep border border-navyBorder text-sm text-white focus:border-limeAccent focus:outline-none"><option value="Figuras">Figuras</option><option value="Llaveros">Llaveros</option><option value="__custom__">+ Nueva categoría...</option></select>
+                        <input type="text" id="newCategoryCustom" placeholder="Escribe la nueva categoría" class="hidden mt-2 w-full px-3.5 py-2 rounded-xl bg-navyDeep border border-limeAccent/50 text-sm text-white focus:border-limeAccent focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-limeAccent mb-1">Disponibilidad / Stock</label>
+                        <select id="newStock" class="w-full px-3.5 py-2.5 rounded-xl bg-navyDeep border border-navyBorder text-sm text-white focus:border-limeAccent focus:outline-none">
+                            <option value="Disponible">Disponible</option>
+                            <option value="Bajo pedido">Bajo pedido</option>
+                            <option value="Agotado">Agotado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-limeAccent mb-1">Material</label>
+                        <input type="text" id="newMaterial" value="PLA multicolor" placeholder="Ej. PLA, PETG, Resina" class="w-full px-3.5 py-2.5 rounded-xl bg-navyDeep border border-navyBorder text-sm text-white focus:border-limeAccent focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-limeAccent mb-1">Tamaño / Altura</label>
+                        <input type="text" id="newSize" placeholder="Ej. 15 cm" class="w-full px-3.5 py-2.5 rounded-xl bg-navyDeep border border-navyBorder text-sm text-white placeholder:text-slate-500 focus:border-limeAccent focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-limeAccent mb-1">Descripción detallada</label>
+                    <textarea id="newDesc" rows="3" placeholder="Detalles de acabado, colores disponibles, tiempo de entrega..." class="w-full px-3.5 py-2.5 rounded-xl bg-navyDeep border border-navyBorder text-sm text-white placeholder:text-slate-500 focus:border-limeAccent focus:outline-none resize-none"></textarea>
+                </div>
+
+                <!-- Drag & Drop Múltiples Fotos -->
+                <div>
+                    <label class="block text-xs font-semibold text-limeAccent mb-1.5">Fotos del producto (múltiples)</label>
+                    <div id="newProductDropzone" class="border-2 border-dashed border-navyBorder rounded-2xl p-6 text-center bg-navyDeep hover:border-limeAccent/60 transition cursor-pointer">
+                        <input type="file" id="newPhotosInput" accept="image/*" multiple="" class="hidden">
+                        <i class="fa-solid fa-cloud-arrow-up text-3xl text-limeAccent mb-2"></i>
+                        <p class="text-sm font-medium text-white">Arrastra tus fotos aquí o <span class="text-limeAccent underline">haz clic para seleccionar</span></p>
+                        <p class="text-[11px] text-slate-400 mt-1">JPG, PNG o WEBP (se guardan en base64 en localStorage)</p>
+                    </div>
+                    <div id="newPhotosPreview" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 mt-3"></div>
+                </div>
+
+                <div class="flex gap-3 pt-3">
+                    <button type="button" id="cancelAddBtn" class="flex-1 py-3 rounded-xl bg-navyCard hover:bg-navyHover border border-navyBorder text-slate-200 text-sm font-semibold transition">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="flex-1 py-3 rounded-xl bg-limeAccent hover:bg-limeHover text-navyDeep text-sm font-extrabold transition">
+                        <i class="fa-solid fa-check mr-1"></i> Guardar Producto
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: DETALLE Y EDICIÓN DE PRODUCTO -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-navyPanel border border-navyBorder rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-dark-lg relative">
+            <button id="closeModalBtn" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-navyDeep/90 hover:bg-limeAccent hover:text-navyDeep border border-navyBorder flex items-center justify-center text-white transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 p-5 sm:p-8">
+                <!-- Columna Izquierda: Carrusel de Fotos -->
+                <div class="flex flex-col gap-3">
+                    <div class="relative aspect-square rounded-2xl overflow-hidden bg-navyDeep border border-navyBorder">
+                        <img id="modalMainImg" src="" alt="Producto" title="Haz clic para hacer zoom" class="w-full h-full object-cover transition-transform duration-300 cursor-zoom-in">
+
+                        <!-- Flechas de carrusel -->
+                        <button id="carouselPrevBtn" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-navyDeep/85 hover:bg-limeAccent hover:text-navyDeep text-white border border-navyBorder items-center justify-center transition">
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+                        <button id="carouselNextBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-navyDeep/85 hover:bg-limeAccent hover:text-navyDeep text-white border border-navyBorder items-center justify-center transition">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </button>
+
+                        <span id="modalViewLabel" class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-navyDeep/90 text-xs font-semibold text-limeAccent border border-navyBorder">
+                            Vista Principal
+                        </span>
+
+                        <!-- Botones gestión de fotos (solo Modo Editor) -->
+                        <div class="editor-only absolute bottom-3 right-3 flex gap-2">
+                            <label for="replacePhotoInput" class="cursor-pointer px-3 py-1.5 rounded-xl bg-navyDeep/90 hover:bg-navyHover text-white text-xs font-semibold border border-navyBorder transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-rotate text-limeAccent"></i> Reemplazar
+                            </label>
+                            <input type="file" id="replacePhotoInput" accept="image/*" class="hidden">
+
+                            <label for="addExtraPhotoInput" class="cursor-pointer px-3 py-1.5 rounded-xl bg-limeAccent text-navyDeep hover:bg-limeHover text-xs font-bold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i> Foto
+                            </label>
+                            <input type="file" id="addExtraPhotoInput" accept="image/*" multiple="" class="hidden">
+                        </div>
+                    </div>
+
+                    <!-- Miniaturas -->
+                    <div id="modalThumbnails" class="grid grid-cols-4 gap-2"></div>
+                </div>
+
+                <!-- Columna Derecha: Info y Edición -->
+                <div class="flex flex-col justify-between gap-5">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2 mb-2.5">
+                            <span id="modalCategoryBadge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-navyCard text-limeAccent border border-navyBorder"></span>
+                            <span id="modalStockBadge" class="px-2.5 py-1 rounded-lg text-xs font-semibold border"></span>
+                        </div>
+
+                        <h3 id="modalTitle" class="font-display text-3xl font-bold text-white mb-2"></h3>
+
+                        <!-- Vista lectura -->
+                        <div id="modalReadView">
+                            <div class="font-display text-4xl font-bold text-limeAccent mb-4" id="modalPriceDisplay"></div>
+
+                            <div class="flex flex-wrap gap-2 mb-4 text-xs">
+                                <span class="px-3 py-1.5 rounded-lg bg-navyDeep border border-navyBorder text-slate-200 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-layer-group text-limeAccent"></i> <span id="modalMaterialDisplay"></span>
+                                </span>
+                                <span class="px-3 py-1.5 rounded-lg bg-navyDeep border border-navyBorder text-slate-200 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-ruler-vertical text-limeAccent"></i> <span id="modalSizeDisplay"></span>
+                                </span>
+                            </div>
+
+                            <p id="modalDescDisplay" class="text-slate-300 text-sm leading-relaxed whitespace-pre-line mb-6"></p>
+                        </div>
+
+                        <!-- Vista edición -->
+                        <div id="modalEditView" class="hidden space-y-3 mb-5">
+                            <div>
+                                <label class="block text-xs font-semibold text-limeAccent mb-1">Nombre</label>
+                                <input type="text" id="editNameInput" class="w-full px-3.5 py-2 rounded-xl bg-navyDeep border border-navyBorder text-sm text-white focus:border-limeAccent focus:outline-none">
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-limeAccent mb-1">Precio ($ USD)</label>
+                                    <input type="number" step="0.50" min="0" id="editPriceInput" class="w-full px-3.5 py-2 rounded-xl bg-navyDeep border border-navyBorder text-sm text-white focus:border-limeAccent focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-limeAccent mb-1">Stock</label>
+                                    <select id="editStockInput" class="w-full px-3.5 py-2 rounded-xl bg-navyDeep border border-navyBorder text-sm text-white focus:border-limeAccent focus:outline-none">
+                                        <option value="Disponible">Disponible</option>
+                                        <option value="Bajo pedido">Bajo pedido</option>
+                                        <option value="Agotado">Agotado</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-limeAccent mb-1">Categoría</label>
+                                    <input type="text" id="editCategoryInput" class="w-full px-3.5 py-2 rounded-xl bg-navyDeep border border-navyBorder text-sm text-white focus:border-limeAccent focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-limeAccent mb-1">Tamaño / Altura</label>
+                                    <input type="text" id="editSizeInput" placeholder="Ej. 15 cm" class="w-full px-3.5 py-2 rounded-xl bg-navyDeep border border-navyBorder text-sm text-white focus:border-limeAccent focus:outline-none">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-limeAccent mb-1">Material</label>
+                                <input type="text" id="editMaterialInput" class="w-full px-3.5 py-2 rounded-xl bg-navyDeep border border-navyBorder text-sm text-white focus:border-limeAccent focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-limeAccent mb-1">Descripción detallada</label>
+                                <textarea id="editDescInput" rows="3" class="w-full px-3.5 py-2 rounded-xl bg-navyDeep border border-navyBorder text-sm text-white focus:border-limeAccent focus:outline-none resize-none"></textarea>
+                            </div>
+                            <div class="flex gap-2">
+                                <button id="saveProductChangesBtn" class="flex-1 py-2.5 rounded-xl bg-limeAccent hover:bg-limeHover text-navyDeep font-extrabold text-sm transition">
+                                    <i class="fa-solid fa-floppy-disk mr-1"></i> Guardar cambios
+                                </button>
+                                <button id="deleteProductBtn" class="px-4 py-2.5 rounded-xl bg-red-950/70 hover:bg-red-600 text-red-300 hover:text-white border border-red-500/40 font-semibold text-sm transition" title="Eliminar producto">
+                                    <i class="fa-solid fa-trash"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5 pt-4 border-t border-navyBorder">
+                        <div class="flex gap-2">
+                            <button id="modalAddToCartBtn" class="flex-1 py-3 rounded-xl bg-limeAccent hover:bg-limeHover text-navyDeep font-extrabold text-sm transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-cart-plus"></i> Agregar a Lista de Consultas
+                            </button>
+                            <button id="toggleModalEditBtn" class="editor-only px-4 py-3 rounded-xl bg-navyCard hover:bg-navyHover border border-navyBorder text-limeAccent text-sm font-semibold transition" title="Editar datos del producto">
+                                <i class="fa-solid fa-pen"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: CONFIRMACIÓN (reemplaza alert/confirm) -->
+    <div id="confirmModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-navyPanel border border-navyBorder rounded-2xl max-w-sm w-full p-6 shadow-dark-lg text-center">
+            <div class="w-12 h-12 rounded-2xl bg-navyCard border border-navyBorder text-limeAccent flex items-center justify-center mx-auto mb-3">
+                <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+            </div>
+            <h4 id="confirmTitle" class="font-display text-xl font-bold text-white mb-1.5">¿Confirmar acción?</h4>
+            <p id="confirmMessage" class="text-xs text-slate-300 mb-5"></p>
+            <div class="flex gap-2.5">
+                <button id="confirmCancelBtn" class="flex-1 py-2.5 rounded-xl bg-navyCard hover:bg-navyHover border border-navyBorder text-slate-200 text-xs font-semibold transition">Cancelar</button>
+                <button id="confirmOkBtn" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DRAWER: LISTA DE CONSULTAS / CARRITO -->
+    <div id="cartDrawer" class="fixed inset-0 z-50 hidden justify-end bg-black/75 backdrop-blur-sm">
+        <div class="w-full max-w-md bg-navyPanel border-l border-navyBorder h-full flex flex-col shadow-dark-lg">
+            <div class="p-5 border-b border-navyBorder flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-bag-shopping text-limeAccent text-lg"></i>
+                    <h3 class="font-display font-bold text-xl text-white">Lista de Consultas</h3>
+                </div>
+                <button id="closeCartBtn" class="w-9 h-9 rounded-full bg-navyCard hover:bg-limeAccent hover:text-navyDeep border border-navyBorder flex items-center justify-center text-slate-200 transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-3">
+                    <div class="text-center py-12 text-slate-400">
+                        <i class="fa-solid fa-bag-shopping text-3xl mb-3 text-slate-600"></i>
+                        <p class="text-sm">Tu lista de consultas está vacía.</p>
+                    </div>
+                </div>
+
+            <div class="p-5 border-t border-navyBorder bg-navyDeep space-y-2.5">
+                <div class="flex items-center justify-between text-sm mb-1">
+                    <span class="text-slate-300">Total estimado:</span>
+                    <span id="cartTotalDisplay" class="font-display text-2xl font-bold text-limeAccent">$0.00</span>
+                </div>
+                <button id="sendWhatsappBtn" class="w-full py-3 rounded-xl bg-limeAccent hover:bg-limeHover text-navyDeep font-extrabold text-sm transition flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-base"></i> Enviar por WhatsApp
+                </button>
+                <button id="copyInquiryBtn" class="w-full py-2.5 rounded-xl bg-navyCard hover:bg-navyHover border border-navyBorder text-white font-semibold text-xs transition flex items-center justify-center gap-2">
+                    <i class="fa-regular fa-copy text-limeAccent"></i> Copiar resumen
+                </button>
+                <button id="clearCartBtn" class="w-full py-2 rounded-xl text-slate-400 hover:text-red-300 text-xs font-medium transition">
+                    Vaciar lista
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST DE NOTIFICACIONES -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[70] hidden px-5 py-2.5 rounded-full bg-navyPanel border border-navyBorder text-white text-sm font-medium shadow-dark-md items-center gap-2">
+        <i class="fa-solid fa-circle-check text-limeAccent"></i>
+        <span id="toastMessage">Acción realizada</span>
+    </div>
+
+    <script>
+        // --- 5 Productos Iniciales ---
+        const defaultProducts = [
+        {
+                "id": "goku-ssj",
+                "name": "Goku Super Saiyajin",
+                "category": "Figuras",
+                "material": "PLA multicolor",
+                "size": "18 cm",
+                "stock": "Disponible",
+                "price": 25,
+                "description": "Figura coleccionable estilo chibi de Goku Super Saiyajin. Incluye 3 espacios para vistas: frontal, ángulo y trasera.",
+                "views": [
+                        {
+                                "label": "Frontal",
+                                "url": "https://placehold.co/600x600/061428/C1FF00?text=Goku+SSJ%0AVista+Frontal"
+                        },
+                        {
+                                "label": "Ángulo",
+                                "url": "https://placehold.co/600x600/040d1a/C1FF00?text=Goku+SSJ%0AVista+Angulo"
+                        },
+                        {
+                                "label": "Trasera",
+                                "url": "https://placehold.co/600x600/020812/C1FF00?text=Goku+SSJ%0AVista+Trasera"
+                        }
+                ]
+        },
+        {
+                "id": "llavero-magneto",
+                "name": "Magneto",
+                "category": "Llaveros",
+                "material": "PLA multicolor",
+                "size": "7 cm",
+                "stock": "Disponible",
+                "price": 8,
+                "description": "Llavero impreso en 3D de Magneto estilo chibi con casco rojo y capa morada, ideal para llaves o mochilas.",
+                "views": [
+                        {
+                                "label": "Principal",
+                                "url": "https://placehold.co/600x600/061428/C1FF00?text=Llavero%0AMagneto"
+                        }
+                ]
+        },
+        {
+                "id": "llavero-wolverine",
+                "name": "Wolverine",
+                "category": "Llaveros",
+                "material": "PLA multicolor",
+                "size": "7 cm",
+                "stock": "Disponible",
+                "price": 8,
+                "description": "Llavero impreso en 3D de Wolverine con traje clásico amarillo y azul.",
+                "views": [
+                        {
+                                "label": "Principal",
+                                "url": "https://placehold.co/600x600/061428/C1FF00?text=Llavero%0AWolverine"
+                        }
+                ]
+        },
+        {
+                "id": "llavero-spiderman",
+                "name": "Spider-Man",
+                "category": "Llaveros",
+                "material": "PLA multicolor",
+                "size": "7 cm",
+                "stock": "Bajo pedido",
+                "price": 8,
+                "description": "Llavero impreso en 3D de Spider-Man agachado sobre base gris.",
+                "views": [
+                        {
+                                "label": "Principal",
+                                "url": "https://placehold.co/600x600/061428/C1FF00?text=Llavero%0ASpider-Man"
+                        }
+                ]
+        },
+        {
+                "id": "llavero-gambit",
+                "name": "Gambit",
+                "category": "Llaveros",
+                "material": "PLA multicolor",
+                "size": "7 cm",
+                "stock": "Disponible",
+                "price": 8,
+                "description": "Llavero impreso en 3D de Gambit con gabardina marrón y traje característico.",
+                "views": [
+                        {
+                                "label": "Principal",
+                                "url": "https://placehold.co/600x600/061428/C1FF00?text=Llavero%0AGambit"
+                        }
+                ]
+        }
+];
+
+        // --- Almacenamiento local ---
+        const STORAGE_PRODUCTS = 'creativ3d_products_v3';
+        const STORAGE_CART = 'creativ3d_cart_v3';
+        const STORAGE_LOGO = 'creativ3d_logo_v3';
+
+        let products = JSON.parse(localStorage.getItem(STORAGE_PRODUCTS)) || structuredClone(defaultProducts);
+        let cart = JSON.parse(localStorage.getItem(STORAGE_CART)) || [];
+        let activeCategory = 'Todos';
+        let searchQuery = '';
+        let globalEditMode = true; // ACTIVADO POR DEFECTO
+        let currentModalProductId = null;
+        let currentModalViewIndex = 0;
+        let pendingNewPhotos = [];
+        let confirmCallback = null;
+
+        // --- Utilidades ---
+        function saveState() {
+            try {
+                localStorage.setItem(STORAGE_PRODUCTS, JSON.stringify(products));
+                localStorage.setItem(STORAGE_CART, JSON.stringify(cart));
+            } catch (err) {
+                showToast('Límite de almacenamiento local alcanzado. Usa fotos más ligeras.');
+            }
+        }
+
+        function formatPrice(val) {
+            return `$${Number(val || 0).toFixed(2)}`;
+        }
+
+        function getStockBadgeClasses(stock) {
+            if (stock === 'Agotado') return 'bg-red-950/70 text-red-300 border-red-500/40';
+            if (stock === 'Bajo pedido') return 'bg-amber-950/60 text-amber-300 border-amber-500/40';
+            return 'bg-navyDeep text-limeAccent border-limeAccent/40';
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2600);
+        }
+
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirmTitle').textContent = title;
+            document.getElementById('confirmMessage').textContent = message;
+            confirmCallback = onConfirm;
+            const modal = document.getElementById('confirmModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirmModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            confirmCallback = null;
+        }
+
+        function loadSavedLogo() {
+            const savedLogo = localStorage.getItem(STORAGE_LOGO);
+            if (savedLogo) {
+                document.getElementById('brandLogoImg').src = savedLogo;
+                document.getElementById('brandLogoImg').classList.remove('hidden');
+                document.getElementById('brandLogoPlaceholder').classList.add('hidden');
+            }
+        }
+
+        // --- Alternar Modo Editor / Vista Cliente ---
+        function setEditorMode(enabled) {
+            globalEditMode = enabled;
+            document.body.classList.toggle('editor-active', enabled);
+            document.getElementById('footerToggleLabel').textContent = enabled ? 'Cambiar a Vista Cliente' : 'Volver a Modo Editor';
+            renderProducts();
+            if (!document.getElementById('productModal').classList.contains('hidden')) {
+                const product = products.find(p => p.id === currentModalProductId);
+                if (product) {
+                    updateModalContent(product);
+                    if (!enabled) setModalEditMode(false);
+                }
+            }
+            showToast(enabled ? 'Modo Editor activado' : 'Vista Cliente (solo lectura)');
+        }
+
+        // --- Exportar HTML actualizado ---
+        function exportUpdatedHTML() {
+            const currentLogo = localStorage.getItem(STORAGE_LOGO) || '';
+            let htmlSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+            // Serializar productos actuales dentro del HTML exportado
+            const serializedProducts = JSON.stringify(products, null, 8);
+            htmlSource = htmlSource.replace(
+                /const defaultProducts = \[[\s\S]*?\];/,
+                `const defaultProducts = ${serializedProducts};`
+            );
+
+            // Inyectar logo si existe
+            if (currentLogo) {
+                htmlSource = htmlSource.replace(
+                    /const savedLogo = localStorage\.getItem\(STORAGE_LOGO\);/,
+                    `const savedLogo = localStorage.getItem(STORAGE_LOGO) || ${JSON.stringify(currentLogo)};`
+                );
+            }
+
+            const blob = new Blob([htmlSource], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'catalogo_3d.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Archivo catalogo_3d.html exportado');
+        }
+
+        // --- Categorías dinámicas ---
+        function getUniqueCategories() {
+            return [...new Set(products.map(p => p.category).filter(Boolean))];
+        }
+
+        function renderCategoryFilters() {
+            const container = document.getElementById('categoryFilters');
+            const uniqueCategories = getUniqueCategories();
+            document.getElementById('statTotalCategories').textContent = uniqueCategories.length;
+
+            if (activeCategory !== 'Todos' && !uniqueCategories.includes(activeCategory)) {
+                activeCategory = 'Todos';
+            }
+
+            const allCats = ['Todos', ...uniqueCategories];
+            container.innerHTML = allCats.map(cat => {
+                const isActive = cat === activeCategory;
+                return `
+                    <button
+                        onclick="selectCategory('${cat.replace(/'/g, "\\'")}')"
+                        class="px-4 py-2 rounded-xl text-sm font-bold whitespace-nowrap transition border ${
+                            isActive
+                                ? 'border-limeAccent bg-limeAccent text-navyDeep'
+                                : 'border-navyBorder bg-navyCard text-slate-200 hover:border-limeAccent/60'
+                        }"
+                    >
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+
+            // Actualizar select de categorías en modal Agregar
+            const select = document.getElementById('newCategorySelect');
+            if (select) {
+                const baseOpts = ['Figuras', 'Llaveros', ...uniqueCategories];
+                const uniqueOpts = [...new Set(baseOpts)];
+                select.innerHTML = uniqueOpts.map(c => `<option value="${c}">${c}</option>`).join('') +
+                    '<option value="__custom__">+ Nueva categoría...</option>';
+            }
+        }
+
+        function selectCategory(cat) {
+            activeCategory = cat;
+            renderCategoryFilters();
+            renderProducts();
+        }
+
+        // --- Renderizado de Productos ---
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+            document.getElementById('statTotalProducts').textContent = products.length;
+
+            const filtered = products.filter(p => {
+                const matchCategory = activeCategory === 'Todos' || p.category === activeCategory;
+                const q = searchQuery.toLowerCase();
+                const matchSearch = p.name.toLowerCase().includes(q) ||
+                                    (p.description || '').toLowerCase().includes(q) ||
+                                    (p.material || '').toLowerCase().includes(q) ||
+                                    p.category.toLowerCase().includes(q);
+                return matchCategory && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(product => {
+                const coverUrl = product.views[0]?.url || 'https://placehold.co/600x600/061428/C1FF00?text=Sin+Foto';
+                const stock = product.stock || 'Disponible';
+                return `
+                <article class="group surface-card rounded-3xl overflow-hidden flex flex-col transition-all duration-300">
+                    <!-- Imagen -->
+                    <div class="relative aspect-square bg-navyDeep overflow-hidden cursor-pointer" onclick="openModal('${product.id}', false)">
+                        <img
+                            src="${coverUrl}"
+                            alt="${product.name}"
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                        >
+                        <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-navyDeep/90 text-limeAccent border border-navyBorder">
+                                ${product.category}
+                            </span>
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold border ${getStockBadgeClasses(stock)}">
+                                ${stock}
+                            </span>
+                        </div>
+                        ${product.views.length > 1 ? `
+                            <span class="absolute top-3 right-3 px-2 py-1 rounded-lg text-[11px] font-medium bg-navyDeep/90 text-white border border-navyBorder">
+                                <i class="fa-regular fa-images mr-1 text-limeAccent"></i>${product.views.length}
+                            </span>
+                        ` : ''}
+                        ${globalEditMode ? `
+                            <button type="button" onclick="event.stopPropagation(); openModal('${product.id}', true)" class="absolute bottom-3 right-3 px-3 py-1.5 rounded-lg bg-limeAccent hover:bg-limeHover text-navyDeep text-[11px] font-extrabold shadow-dark-sm transition">
+                                <i class="fa-solid fa-pen mr-1"></i>Editar
+                            </button>
+                        ` : ''}
+                    </div>
+
+                    <!-- Info -->
+                    <div class="p-5 flex flex-col flex-1 justify-between gap-4">
+                        <div>
+                            <div class="flex items-start justify-between gap-2 mb-1.5">
+                                <h3 class="font-display font-bold text-xl text-white group-hover:text-limeAccent transition cursor-pointer leading-tight" onclick="openModal('${product.id}', false)">
+                                    ${product.name}
+                                </h3>
+                                <span class="font-display text-2xl font-bold text-limeAccent shrink-0 leading-none">
+                                    ${formatPrice(product.price)}
+                                </span>
+                            </div>
+                            <p class="text-xs text-slate-300 line-clamp-2 mb-3">
+                                ${product.description || 'Producto personalizado impreso en 3D.'}
+                            </p>
+                            <div class="flex flex-wrap gap-1.5 text-[11px] text-slate-300">
+                                <span class="inline-flex items-center gap-1 bg-navyDeep px-2.5 py-1 rounded-lg border border-navyBorder">
+                                    <i class="fa-solid fa-layer-group text-limeAccent"></i> ${product.material || 'PLA'}
+                                </span>
+                                ${product.size ? `
+                                    <span class="inline-flex items-center gap-1 bg-navyDeep px-2.5 py-1 rounded-lg border border-navyBorder">
+                                        <i class="fa-solid fa-ruler-vertical text-limeAccent"></i> ${product.size}
+                                    </span>
+                                ` : ''}
+                            </div>
+                        </div>
+
+                        <!-- Acciones -->
+                        <div class="flex gap-2 pt-1">
+                            <button onclick="openModal('${product.id}', false)" class="flex-1 py-2.5 rounded-xl bg-navyDeep hover:bg-navyHover border border-navyBorder text-xs font-semibold text-white transition">
+                                Ver detalle
+                            </button>
+                            <button onclick="addToCart('${product.id}')" class="px-4 py-2.5 rounded-xl bg-limeAccent hover:bg-limeHover text-navyDeep text-xs font-extrabold transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i> Consultar
+                            </button>
+                        </div>
+                    </div>
+                </article>`;
+            }).join('');
+        }
+
+        // --- Modal de Detalle / Carrusel / Edición ---
+        function openModal(productId, startInEdit = false) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            currentModalProductId = productId;
+            currentModalViewIndex = 0;
+
+            const mainImg = document.getElementById('modalMainImg');
+            if (mainImg) mainImg.classList.remove('zoomed');
+
+            updateModalContent(product);
+            setModalEditMode(globalEditMode && startInEdit);
+
+            const modal = document.getElementById('productModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function updateModalContent(product) {
+            const stock = product.stock || 'Disponible';
+            document.getElementById('modalCategoryBadge').textContent = product.category;
+            const stockBadge = document.getElementById('modalStockBadge');
+            stockBadge.textContent = stock;
+            stockBadge.className = `px-2.5 py-1 rounded-lg text-xs font-semibold border ${getStockBadgeClasses(stock)}`;
+
+            document.getElementById('modalTitle').textContent = product.name;
+            document.getElementById('modalPriceDisplay').textContent = formatPrice(product.price);
+            document.getElementById('modalMaterialDisplay').textContent = product.material || 'PLA';
+            document.getElementById('modalSizeDisplay').textContent = product.size || 'Tamaño estándar';
+            document.getElementById('modalDescDisplay').textContent = product.description || '';
+
+            // Inputs edición
+            document.getElementById('editNameInput').value = product.name;
+            document.getElementById('editPriceInput').value = product.price;
+            document.getElementById('editStockInput').value = stock;
+            document.getElementById('editCategoryInput').value = product.category;
+            document.getElementById('editSizeInput').value = product.size || '';
+            document.getElementById('editMaterialInput').value = product.material || 'PLA multicolor';
+            document.getElementById('editDescInput').value = product.description || '';
+
+            // Imagen principal
+            if (!product.views.length) {
+                product.views.push({ label: 'Principal', url: 'https://placehold.co/600x600/061428/C1FF00?text=Sin+Foto' });
+            }
+            if (currentModalViewIndex >= product.views.length) {
+                currentModalViewIndex = 0;
+            }
+            const activeView = product.views[currentModalViewIndex];
+            document.getElementById('modalMainImg').src = activeView.url;
+            document.getElementById('modalViewLabel').textContent = activeView.label || `Foto ${currentModalViewIndex + 1}`;
+
+            // Flechas carrusel
+            const prevBtn = document.getElementById('carouselPrevBtn');
+            const nextBtn = document.getElementById('carouselNextBtn');
+            if (product.views.length > 1) {
+                prevBtn.classList.remove('hidden'); prevBtn.classList.add('flex');
+                nextBtn.classList.remove('hidden'); nextBtn.classList.add('flex');
+            } else {
+                prevBtn.classList.add('hidden'); prevBtn.classList.remove('flex');
+                nextBtn.classList.add('hidden'); nextBtn.classList.remove('flex');
+            }
+
+            // Miniaturas
+            const thumbsContainer = document.getElementById('modalThumbnails');
+            thumbsContainer.innerHTML = product.views.map((view, idx) => `
+                <div class="relative aspect-square rounded-xl overflow-hidden border-2 transition ${idx === currentModalViewIndex ? 'border-limeAccent' : 'border-navyBorder opacity-70 hover:opacity-100'}">
+                    <img src="${view.url}" alt="${view.label}" onclick="selectModalView(${idx})" class="w-full h-full object-cover cursor-pointer">
+                    <span class="absolute bottom-0 inset-x-0 bg-navyDeep/90 text-[9px] py-0.5 text-center text-white font-semibold truncate px-1 pointer-events-none">
+                        ${view.label || `Foto ${idx + 1}`}
+                    </span>
+                    ${product.views.length > 1 && globalEditMode ? `
+                        <button onclick="removePhotoFromProduct(${idx})" title="Eliminar foto" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] flex items-center justify-center shadow-dark-sm">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function selectModalView(idx) {
+            const product = products.find(p => p.id === currentModalProductId);
+            if (!product) return;
+            currentModalViewIndex = idx;
+            document.getElementById('modalMainImg').classList.remove('zoomed');
+            updateModalContent(product);
+        }
+
+        function removePhotoFromProduct(idx) {
+            const product = products.find(p => p.id === currentModalProductId);
+            if (!product || product.views.length <= 1) return;
+            product.views.splice(idx, 1);
+            if (currentModalViewIndex >= product.views.length) currentModalViewIndex = 0;
+            saveState();
+            updateModalContent(product);
+            renderProducts();
+            showToast('Foto eliminada');
+        }
+
+        function setModalEditMode(isEditing) {
+            document.getElementById('modalReadView').classList.toggle('hidden', isEditing);
+            document.getElementById('modalEditView').classList.toggle('hidden', !isEditing);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('productModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // --- Formulario Agregar Nuevo Producto ---
+        function openAddModal() {
+            pendingNewPhotos = [];
+            document.getElementById('addProductForm').reset();
+            document.getElementById('newCategoryCustom').classList.add('hidden');
+            document.getElementById('newPhotosPreview').innerHTML = '';
+            renderCategoryFilters();
+            const modal = document.getElementById('addProductModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAddModal() {
+            const modal = document.getElementById('addProductModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleNewFiles(files) {
+            Array.from(files).forEach(file => {
+                if (!file.type.startsWith('image/')) return;
+                const reader = new FileReader();
+                reader.onload = (evt) => {
+                    pendingNewPhotos.push({
+                        label: pendingNewPhotos.length === 0 ? 'Principal' : `Vista ${pendingNewPhotos.length + 1}`,
+                        url: evt.target.result
+                    });
+                    renderNewPhotosPreview();
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function renderNewPhotosPreview() {
+            const container = document.getElementById('newPhotosPreview');
+            container.innerHTML = pendingNewPhotos.map((photo, idx) => `
+                <div class="relative aspect-square rounded-xl overflow-hidden border border-limeAccent/50 bg-navyDeep">
+                    <img src="${photo.url}" class="w-full h-full object-cover">
+                    <button type="button" onclick="removePendingPhoto(${idx})" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-red-600 text-white text-[10px] flex items-center justify-center">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function removePendingPhoto(idx) {
+            pendingNewPhotos.splice(idx, 1);
+            renderNewPhotosPreview();
+        }
+
+        // --- Lista de Consultas / Carrito ---
+        function addToCart(productId) {
+            const existing = cart.find(item => item.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ id: productId, qty: 1 });
+            }
+            saveState();
+            updateCartUI();
+            showToast('Agregado a tu lista de consultas');
+        }
+
+        function updateCartQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                cart = cart.filter(i => i.id !== productId);
+            }
+            saveState();
+            updateCartUI();
+        }
+
+        function buildInquiryText() {
+            let subtotal = 0;
+            const lines = cart.map(item => {
+                const p = products.find(x => x.id === item.id);
+                if (!p) return '';
+                const total = p.price * item.qty;
+                subtotal += total;
+                return `• ${item.qty}x ${p.name} (${formatPrice(total)})`;
+            }).filter(Boolean);
+            return `¡Hola creativ3D! Me interesa consultar por estos productos:\n${lines.join('\n')}\nTotal estimado: ${formatPrice(subtotal)}`;
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((acc, i) => acc + i.qty, 0);
+            document.getElementById('cartCountBadge').textContent = totalItems;
+
+            const container = document.getElementById('cartItemsContainer');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 text-slate-400">
+                        <i class="fa-solid fa-bag-shopping text-3xl mb-3 text-slate-600"></i>
+                        <p class="text-sm">Tu lista de consultas está vacía.</p>
+                    </div>
+                `;
+                document.getElementById('cartTotalDisplay').textContent = '$0.00';
+                return;
+            }
+
+            let subtotal = 0;
+            container.innerHTML = cart.map(item => {
+                const product = products.find(p => p.id === item.id);
+                if (!product) return '';
+                subtotal += product.price * item.qty;
+                return `
+                    <div class="flex items-center gap-3 p-3 rounded-2xl bg-navyDeep border border-navyBorder">
+                        <img src="${product.views[0]?.url || ''}" class="w-14 h-14 rounded-xl object-cover border border-navyBorder">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-sm font-semibold text-white truncate">${product.name}</h4>
+                            <p class="text-xs text-limeAccent font-bold">${formatPrice(product.price)} c/u</p>
+                        </div>
+                        <div class="flex items-center gap-1.5 bg-navyCard px-2 py-1 rounded-lg border border-navyBorder">
+                            <button onclick="updateCartQty('${product.id}', -1)" class="w-6 h-6 rounded hover:bg-navyHover text-slate-200 text-xs">-</button>
+                            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                            <button onclick="updateCartQty('${product.id}', 1)" class="w-6 h-6 rounded hover:bg-navyHover text-slate-200 text-xs">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            document.getElementById('cartTotalDisplay').textContent = formatPrice(subtotal);
+        }
+
+        // --- Eventos Iniciales ---
+        document.addEventListener('DOMContentLoaded', () => {
+            loadSavedLogo();
+            renderCategoryFilters();
+            renderProducts();
+            updateCartUI();
+
+            // Alternar Vista Cliente / Modo Editor
+            document.getElementById('switchToClientBtn').addEventListener('click', () => setEditorMode(false));
+            document.getElementById('returnToEditorBtn').addEventListener('click', () => setEditorMode(true));
+            document.getElementById('footerToggleEditorBtn').addEventListener('click', () => setEditorMode(!globalEditMode));
+
+            // Exportar HTML
+            document.getElementById('exportHtmlBtn').addEventListener('click', exportUpdatedHTML);
+
+            // Restaurar 5 productos iniciales
+            document.getElementById('restoreDefaultBtn').addEventListener('click', () => {
+                openConfirmModal(
+                    'Restaurar catálogo inicial',
+                    'Se reemplazarán los productos actuales por los 5 productos base de creativ3D. ¿Deseas continuar?',
+                    () => {
+                        products = structuredClone(defaultProducts);
+                        activeCategory = 'Todos';
+                        saveState();
+                        renderCategoryFilters();
+                        renderProducts();
+                        updateCartUI();
+                        showToast('Catálogo inicial restaurado');
+                    }
+                );
+            });
+
+            // Confirmación modal
+            document.getElementById('confirmCancelBtn').addEventListener('click', closeConfirmModal);
+            document.getElementById('confirmOkBtn').addEventListener('click', () => {
+                if (typeof confirmCallback === 'function') confirmCallback();
+                closeConfirmModal();
+            });
+            document.getElementById('confirmModal').addEventListener('click', (e) => {
+                if (e.target.id === 'confirmModal') closeConfirmModal();
+            });
+
+            // Zoom al hacer clic en imagen del modal
+            document.getElementById('modalMainImg').addEventListener('click', (e) => {
+                e.target.classList.toggle('zoomed');
+            });
+
+            // Subir logo de la marca
+            document.getElementById('logoUploadInput').addEventListener('change', (e) => {
+                if (!globalEditMode) return;
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (evt) => {
+                    try {
+                        localStorage.setItem(STORAGE_LOGO, evt.target.result);
+                        loadSavedLogo();
+                        showToast('Logo de creativ3D actualizado');
+                    } catch (err) {
+                        showToast('La imagen del logo es demasiado grande');
+                    }
+                };
+                reader.readAsDataURL(file);
+                e.target.value = '';
+            });
+
+            // Buscador
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                searchQuery = e.target.value;
+                renderProducts();
+            });
+
+            // Modal Agregar Producto
+            document.getElementById('openAddModalBtn').addEventListener('click', openAddModal);
+            document.getElementById('closeAddModalBtn').addEventListener('click', closeAddModal);
+            document.getElementById('cancelAddBtn').addEventListener('click', closeAddModal);
+            document.getElementById('addProductModal').addEventListener('click', (e) => {
+                if (e.target.id === 'addProductModal') closeAddModal();
+            });
+
+            // Categoría personalizada
+            document.getElementById('newCategorySelect').addEventListener('change', (e) => {
+                const customInput = document.getElementById('newCategoryCustom');
+                if (e.target.value === '__custom__') {
+                    customInput.classList.remove('hidden');
+                    customInput.required = true;
+                } else {
+                    customInput.classList.add('hidden');
+                    customInput.required = false;
+                }
+            });
+
+            // Drag & Drop fotos nuevo producto
+            const dropzone = document.getElementById('newProductDropzone');
+            const newPhotosInput = document.getElementById('newPhotosInput');
+            dropzone.addEventListener('click', () => newPhotosInput.click());
+            newPhotosInput.addEventListener('change', (e) => handleNewFiles(e.target.files));
+            dropzone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                dropzone.classList.add('dropzone-active');
+            });
+            dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dropzone-active'));
+            dropzone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                dropzone.classList.remove('dropzone-active');
+                handleNewFiles(e.dataTransfer.files);
+            });
+
+            // Guardar nuevo producto
+            document.getElementById('addProductForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('newName').value.trim();
+                const price = parseFloat(document.getElementById('newPrice').value) || 0;
+                const catSelect = document.getElementById('newCategorySelect').value;
+                const category = catSelect === '__custom__'
+                    ? (document.getElementById('newCategoryCustom').value.trim() || 'Otros')
+                    : catSelect;
+                const stock = document.getElementById('newStock').value;
+                const material = document.getElementById('newMaterial').value.trim() || 'PLA multicolor';
+                const size = document.getElementById('newSize').value.trim() || '';
+                const description = document.getElementById('newDesc').value.trim() || 'Producto personalizado impreso en 3D.';
+
+                const views = pendingNewPhotos.length > 0
+                    ? pendingNewPhotos
+                    : [{ label: 'Principal', url: `https://placehold.co/600x600/061428/C1FF00?text=${encodeURIComponent(name)}` }];
+
+                products.unshift({
+                    id: 'prod-' + Date.now(),
+                    name,
+                    category,
+                    stock,
+                    material,
+                    size,
+                    price,
+                    description,
+                    views
+                });
+
+                saveState();
+                renderCategoryFilters();
+                renderProducts();
+                closeAddModal();
+                showToast('Producto agregado al catálogo');
+            });
+
+            // Modal Detalle / Edición
+            document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+            document.getElementById('productModal').addEventListener('click', (e) => {
+                if (e.target.id === 'productModal') closeModal();
+            });
+            document.getElementById('toggleModalEditBtn').addEventListener('click', () => {
+                const isHidden = document.getElementById('modalEditView').classList.contains('hidden');
+                setModalEditMode(isHidden);
+            });
+
+            // Carrusel flechas
+            document.getElementById('carouselPrevBtn').addEventListener('click', () => {
+                const product = products.find(p => p.id === currentModalProductId);
+                if (!product || product.views.length <= 1) return;
+                currentModalViewIndex = (currentModalViewIndex - 1 + product.views.length) % product.views.length;
+                document.getElementById('modalMainImg').classList.remove('zoomed');
+                updateModalContent(product);
+            });
+            document.getElementById('carouselNextBtn').addEventListener('click', () => {
+                const product = products.find(p => p.id === currentModalProductId);
+                if (!product || product.views.length <= 1) return;
+                currentModalViewIndex = (currentModalViewIndex + 1) % product.views.length;
+                document.getElementById('modalMainImg').classList.remove('zoomed');
+                updateModalContent(product);
+            });
+
+            // Reemplazar foto actual
+            document.getElementById('replacePhotoInput').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (evt) => {
+                    const product = products.find(p => p.id === currentModalProductId);
+                    if (!product) return;
+                    product.views[currentModalViewIndex].url = evt.target.result;
+                    saveState();
+                    updateModalContent(product);
+                    renderProducts();
+                    updateCartUI();
+                    showToast('Foto reemplazada');
+                };
+                reader.readAsDataURL(file);
+                e.target.value = '';
+            });
+
+            // Agregar fotos adicionales
+            document.getElementById('addExtraPhotoInput').addEventListener('change', (e) => {
+                const files = Array.from(e.target.files);
+                const product = products.find(p => p.id === currentModalProductId);
+                if (!product || !files.length) return;
+                files.forEach(file => {
+                    const reader = new FileReader();
+                    reader.onload = (evt) => {
+                        product.views.push({
+                            label: `Vista ${product.views.length + 1}`,
+                            url: evt.target.result
+                        });
+                        currentModalViewIndex = product.views.length - 1;
+                        saveState();
+                        updateModalContent(product);
+                        renderProducts();
+                    };
+                    reader.readAsDataURL(file);
+                });
+                showToast('Foto(s) agregada(s)');
+                e.target.value = '';
+            });
+
+            // Guardar edición de producto
+            document.getElementById('saveProductChangesBtn').addEventListener('click', () => {
+                const product = products.find(p => p.id === currentModalProductId);
+                if (!product) return;
+
+                product.name = document.getElementById('editNameInput').value.trim() || product.name;
+                product.price = parseFloat(document.getElementById('editPriceInput').value) || 0;
+                product.stock = document.getElementById('editStockInput').value;
+                product.category = document.getElementById('editCategoryInput').value.trim() || product.category;
+                product.size = document.getElementById('editSizeInput').value.trim();
+                product.material = document.getElementById('editMaterialInput').value.trim() || product.material;
+                product.description = document.getElementById('editDescInput').value.trim();
+
+                saveState();
+                renderCategoryFilters();
+                renderProducts();
+                updateModalContent(product);
+                setModalEditMode(false);
+                updateCartUI();
+                showToast('Cambios guardados');
+            });
+
+            // Eliminar producto
+            document.getElementById('deleteProductBtn').addEventListener('click', () => {
+                const product = products.find(p => p.id === currentModalProductId);
+                if (!product) return;
+                openConfirmModal(
+                    'Eliminar producto',
+                    `¿Seguro que deseas eliminar "${product.name}" del catálogo?`,
+                    () => {
+                        products = products.filter(p => p.id !== currentModalProductId);
+                        cart = cart.filter(c => c.id !== currentModalProductId);
+                        saveState();
+                        closeModal();
+                        renderCategoryFilters();
+                        renderProducts();
+                        updateCartUI();
+                        showToast('Producto eliminado');
+                    }
+                );
+            });
+
+            // Agregar desde el modal
+            document.getElementById('modalAddToCartBtn').addEventListener('click', () => {
+                if (currentModalProductId) addToCart(currentModalProductId);
+            });
+
+            // Drawer Carrito
+            const cartDrawer = document.getElementById('cartDrawer');
+            document.getElementById('openCartBtn').addEventListener('click', () => {
+                cartDrawer.classList.remove('hidden');
+                cartDrawer.classList.add('flex');
+            });
+            document.getElementById('closeCartBtn').addEventListener('click', () => {
+                cartDrawer.classList.add('hidden');
+                cartDrawer.classList.remove('flex');
+            });
+            cartDrawer.addEventListener('click', (e) => {
+                if (e.target.id === 'cartDrawer') {
+                    cartDrawer.classList.add('hidden');
+                    cartDrawer.classList.remove('flex');
+                }
+            });
+
+            // Vaciar carrito
+            document.getElementById('clearCartBtn').addEventListener('click', () => {
+                cart = [];
+                saveState();
+                updateCartUI();
+                showToast('Lista vaciada');
+            });
+
+            // Enviar por WhatsApp
+            document.getElementById('sendWhatsappBtn').addEventListener('click', () => {
+                if (cart.length === 0) {
+                    showToast('Agrega al menos un producto primero');
+                    return;
+                }
+                const text = encodeURIComponent(buildInquiryText());
+                window.open(`https://wa.me/?text=${text}`, '_blank');
+            });
+
+            // Copiar resumen al portapapeles
+            document.getElementById('copyInquiryBtn').addEventListener('click', () => {
+                if (cart.length === 0) {
+                    showToast('Agrega al menos un producto primero');
+                    return;
+                }
+                const textarea = document.createElement('textarea');
+                textarea.value = buildInquiryText();
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Resumen copiado al portapapeles');
+                } catch (err) {
+                    showToast('No se pudo copiar el texto');
+                }
+                document.body.removeChild(textarea);
+            });
+        });
+    </script>
+
+</body></html>
